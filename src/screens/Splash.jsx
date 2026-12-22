@@ -10,25 +10,27 @@ export default function Splash({ go, setLang }) {
   const { progress } = useGame()
   const [importing, setImporting] = useState(false)
   return (
-    <div className="mx-auto grid min-h-[calc(100dvh-2.5rem)] max-w-5xl content-center items-center gap-x-12 gap-y-4 py-5 md:grid-cols-[1.15fr_1fr]">
-      <CampusHero label={t('splash.art')} className="mx-auto max-h-[46dvh] w-full md:max-h-none" />
-      <div className="mx-auto grid w-full max-w-sm gap-4 text-center md:text-left">
-        <div>
-          <Title className="text-5xl tracking-tight">NetQuest</Title>
-          <p className="mt-1 text-xl font-bold">{t('app.subtitle')}</p>
-          <p className="mt-1 text-mute">{t('app.tagline')}</p>
+    <div className="flex grow flex-col overflow-x-clip">
+      <div className="flex justify-end px-4 pt-4"><LangPicker value={lang} onChange={setLang} /></div>
+      <CampusHero label={t('splash.art')} className="mx-auto mt-1 max-h-[42dvh] min-h-48 w-full overflow-visible md:max-h-[52dvh]" />
+      <div className="grow bg-night px-4 pb-8 pt-6">
+        <div className="mx-auto grid max-w-sm gap-6 text-center">
+          <div>
+            <Title size="text-5xl leading-none" className="tracking-tight">NetQuest</Title>
+            <p className="mt-2 text-lg font-semibold">{t('app.subtitle')}</p>
+            <p className="text-mute">{t('app.tagline')}</p>
+          </div>
+          {importing ? (
+            <ImportProgress onDone={() => go({ name: 'map' })} onCancel={() => setImporting(false)} />
+          ) : (
+            <div className="grid gap-2">
+              <Button onClick={() => go({ name: progress ? 'map' : 'onboarding' })}>
+                {progress ? t('splash.continue', { name: progress.profile.name }) : t('splash.start')}
+              </Button>
+              {!progress && <button type="button" className="btn-link" onClick={() => setImporting(true)}>{t('splash.import')}</button>}
+            </div>
+          )}
         </div>
-        {importing ? (
-          <ImportProgress onDone={() => go({ name: 'map' })} onCancel={() => setImporting(false)} />
-        ) : (
-          <>
-            <Button onClick={() => go({ name: progress ? 'map' : 'onboarding' })}>
-              {progress ? t('splash.continue', { name: progress.profile.name }) : t('splash.start')}
-            </Button>
-            {!progress && <Button kind="second" onClick={() => setImporting(true)}>{t('splash.import')}</Button>}
-          </>
-        )}
-        <div><LangPicker value={lang} onChange={setLang} /></div>
       </div>
     </div>
   )

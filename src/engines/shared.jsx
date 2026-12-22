@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Lightbulb } from 'lucide-react'
 import { useI18n } from '../i18n/index.jsx'
 import { HINT_COST } from '../store/progress.js'
+import { ActionBar } from '../ui/index.jsx'
 
 export function shuffle(list, rng = Math.random) {
   const a = [...list]
@@ -26,33 +27,33 @@ export function useElapsed() {
   return () => Math.round(performance.now() - start)
 }
 
-/** Bottom action row shared by all engines: hint on the left, main action on the right. */
+/** Hints already shown, then the action bar: hint on the left, main action on the right. */
 export function EngineFooter({ hints, shown, hintsLeft, onHint, children }) {
   const { t, tr } = useI18n()
   const more = shown < hints.length && hintsLeft > 0
   return (
-    <div className="mt-5 grid gap-4">
-      <div role="status">
+    <>
+      <div role="status" className="pb-6 pt-4">
         {shown > 0 && (
-          <ul className="grid gap-2 rounded-2xl border-2 border-hint bg-night p-4">
+          <ul className="pop grid gap-2 rounded-2xl bg-hint-soft p-4">
             {hints.slice(0, shown).map((h, i) => (
               <li key={i} className="flex gap-2"><Lightbulb aria-hidden className="mt-0.5 shrink-0 text-hint" />{tr(h)}</li>
             ))}
           </ul>
         )}
       </div>
-      <div className="flex items-stretch gap-3">
+      <ActionBar>
         {onHint && hintsLeft + shown > 0 && (
           <button
-            type="button" className="btn btn-hint shrink-0" disabled={!more} onClick={onHint}
+            type="button" className="btn btn-hint shrink-0 px-4" disabled={!more} onClick={onHint}
             aria-label={more ? t('hint.useLabel', { cost: HINT_COST, n: hintsLeft }) : t('hint.none')}
           >
-            <Lightbulb aria-hidden /> <span>{t('hint.use')}</span> <span className="font-normal">{t('hint.left', { n: hintsLeft })}</span>
+            <Lightbulb size={20} aria-hidden /> {t('hint.use')} <span className="tabular-nums">{hintsLeft}</span>
           </button>
         )}
         <div className="grid min-w-0 grow">{children}</div>
-      </div>
-    </div>
+      </ActionBar>
+    </>
   )
 }
 
@@ -120,7 +121,7 @@ export function Ghost({ drag, children }) {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-50 rounded-xl border-2 border-cable bg-raised px-4 py-3 font-bold shadow-2xl"
+      className="pointer-events-none fixed left-0 top-0 z-50 rounded-xl bg-ink px-4 py-3 font-semibold text-surface shadow-xl"
       style={{ maxWidth: Math.min(drag.width, 320), transform: `translate(${drag.x}px, ${drag.y}px) translate(-50%, -50%) rotate(-2deg)` }}
     >
       {children}

@@ -35,6 +35,14 @@ npm run build    # writes dist/index.html
 2. Add any new card illustration to a `src/art/cards*.jsx` file and list it in `cardArt.jsx`.
 3. Run `npm test`. It fails on missing translations, missing explanations, bad answer keys, unknown codes, or a level that can't be finished.
 
+## Look and feel
+
+Everything sits on one of two surfaces, set in `src/index.css`. A **scene** (`.scene`, the page default) is deep navy and holds pictures: the campus, Mira, results. A **sheet** (`.sheet`) is white and holds whatever the player reads or answers. Both define the same color names, so `text-mute` or `bg-panel` picks the right shade from where it sits.
+
+- Orange is only for the next step: the main button of a screen.
+- Green is correct, red is wrong, yellow is a hint, and each also has an icon or a word.
+- Mission screens keep their buttons in `ActionBar`, at the bottom edge of the sheet.
+
 ## Generated problems
 
 A `CA` stage lists its rounds as `{"generator": "subnet", "params": {"prefix": [25, 27]}}`. A quiz question can do the same with `"type": "generated"`. Each generator returns the question, the answer, the worked steps, and a hint. `tests/generators.test.js` checks 20 subnets worked out by hand and compares random ones with a second, separate calculation.

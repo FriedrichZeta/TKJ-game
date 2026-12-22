@@ -30,7 +30,7 @@ export default function ImportProgress({ onDone, onCancel }) {
       </Field>
       <div role="status">
         {found && (
-          <p className="rounded-xl border-2 border-hint bg-night p-3">
+          <p className="rounded-xl bg-hint-soft p-3">
             <b>{t('imp.found', { name: found.profile.name, xp: found.xp })}</b>
             {progress && <> {t('imp.replace', { name: progress.profile.name, xp: progress.xp })}</>}
           </p>

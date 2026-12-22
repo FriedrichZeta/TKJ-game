@@ -22,9 +22,9 @@ function BitBoard({ value, onChange, disabled, answer }) {
           <button
             key={w} type="button" aria-pressed={lit} aria-label={t('ca.bit', { n: w })} disabled={disabled}
             onClick={() => onChange(on.map((b, j) => (j === i ? (lit ? '0' : '1') : b)).join(''))}
-            className={cx('grid min-h-20 place-items-center rounded-2xl border-2 py-2', lit ? 'border-star bg-star text-night' : 'border-line bg-night', wrong && 'border-bad outline-2 outline-bad')}
+            className={cx('grid min-h-20 place-items-center rounded-2xl border-2 py-2', lit ? 'border-ink bg-ink text-paper' : 'border-line bg-panel', wrong && 'outline-3 outline-offset-2 outline-bad')}
           >
-            <span className="text-3xl font-extrabold leading-none">{lit ? 1 : 0}</span>
+            <span className="text-3xl font-bold tabular-nums leading-none">{lit ? 1 : 0}</span>
             <span className={lit ? undefined : 'text-mute'}>{w}</span>
           </button>
         )
@@ -83,30 +83,30 @@ export default function Calculator({ config, hintsLeft = 0, onComplete }) {
   }
 
   return (
-    <form ref={form} onSubmit={submit} data-kind={p.kind} noValidate>
+    <form ref={form} onSubmit={submit} data-kind={p.kind} noValidate className="flex grow flex-col">
       <p className="text-mute">{tr(config.prompt)} {t('ca.count', { n: index + 1, total: list.length })}</p>
-      <h2 id="ca-text" className="mt-1 text-xl font-bold leading-snug">{tr(p.text)}</h2>
+      <h2 id="ca-text" className="mt-1 text-[1.375rem] font-bold leading-tight">{tr(p.text)}</h2>
 
       {p.board === 'bits' ? (
         <BitBoard value={values.value} onChange={v => set('value', v)} disabled={checked} answer={checked && p.fields[0].answer.replace(' ', '')} />
       ) : (
-        <div className="mt-4 grid gap-2.5" key={index}>
+        <div className="mt-5 grid gap-2.5" key={index}>
           {p.fields.map(f => {
             const good = checked && isRight(f)
             const bad = checked && !good
             return (
               <div key={f.key} className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-x-2 sm:grid-cols-[10rem_minmax(0,1fr)]">
-                <label htmlFor={`ca-${f.key}`} className="font-bold leading-tight">{tr(f.label)}</label>
+                <label htmlFor={`ca-${f.key}`} className="font-semibold leading-tight">{tr(f.label)}</label>
                 <div className="relative">
                   <input
-                    id={`ca-${f.key}`} name={f.key} className={cx('input min-h-12 pl-2.5 pr-8 tabular-nums', good && 'border-ok')} value={values[f.key] ?? ''} readOnly={checked}
+                    id={`ca-${f.key}`} name={f.key} className={cx('input min-h-12 pl-2.5 pr-8 tabular-nums', good && 'border-ok bg-ok-soft')} value={values[f.key] ?? ''} readOnly={checked}
                     onChange={e => set(f.key, e.target.value)} aria-invalid={bad || undefined} aria-describedby={bad ? `ca-${f.key}-fix` : undefined}
                     inputMode={KEYPAD[f.kind]} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} maxLength={20}
                   />
                   {good && <Check aria-hidden className="absolute right-1.5 top-3 text-ok" />}
                   {bad && <X aria-hidden className="absolute right-1.5 top-3 text-bad" />}
                 </div>
-                {bad && <p id={`ca-${f.key}-fix`} className="col-start-2 mt-0.5 font-bold text-ok">{t('ca.answer', { a: f.answer })}</p>}
+                {bad && <p id={`ca-${f.key}-fix`} className="col-start-2 mt-0.5 font-semibold text-ok">{t('ca.answer', { a: f.answer })}</p>}
               </div>
             )
           })}

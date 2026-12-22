@@ -13,10 +13,10 @@ const paint = ({ color, striped }, angle = 0) => ({
 function Tester({ map }) {
   const { t } = useI18n()
   return (
-    <div className="rounded-xl bg-panel p-3">
-      <p className="font-bold">{t('cr.tester')}</p>
+    <div className="scene rounded-xl bg-surface p-3">
+      <p className="font-semibold">{t('cr.tester')}</p>
       <p aria-hidden className="text-mute">{t('cr.main')}</p>
-      <ol className="grid grid-cols-8 text-center font-extrabold">
+      <ol className="grid grid-cols-8 text-center font-bold">
         {map.map((far, i) => (
           <li key={i} className="star-in" style={{ animationDelay: `${i * 90}ms` }}>
             <span className="sr-only">{t('cr.led', { n: i + 1, m: far + 1 })}</span>
@@ -54,13 +54,12 @@ export default function Crimping({ config, hintsLeft = 0, onComplete }) {
   const [shown, setShown] = useState(0)
 
   return (
-    <div ref={root}>
-      <h2 className="text-xl font-bold leading-snug">{tr(config.prompt)}</h2>
-      {!last && <p className="mt-1 text-mute">{t('cr.how')}</p>}
-      <p className="mt-1 text-mute">{t('cr.view')}</p>
+    <div ref={root} className="flex grow flex-col">
+      <h2 className="text-[1.375rem] font-bold leading-tight">{tr(config.prompt)}</h2>
+      <p className="mt-1 text-mute">{!last && <>{t('cr.how')} </>}{t('cr.view')}</p>
 
       {/* The plug is full-bleed on phones, so each of the 8 pins stays at least 44 px wide. */}
-      <ol className="-mx-4 mt-2 grid grid-cols-8 bg-night sm:mx-auto sm:max-w-lg sm:rounded-2xl sm:px-3">
+      <ol className="scene -mx-4 mt-3 grid grid-cols-8 bg-surface sm:mx-0 sm:rounded-2xl sm:px-4">
         {slots.map((id, i) => {
           const ok = locked.has(id)
           const wire = id && byId(id)
@@ -70,14 +69,14 @@ export default function Crimping({ config, hintsLeft = 0, onComplete }) {
                 type="button" data-drop={i} disabled={ok || !id}
                 onPointerDown={id && !ok ? start(id) : undefined} onClick={() => takeBack(id)}
                 aria-label={t(ok ? 'cr.locked' : id ? 'cr.filled' : 'cr.empty', { n: i + 1, item: wire && tr(wire.text) })}
-                className={cx('flex w-full select-none flex-col items-center pr-2 pt-2', drag?.over === String(i) && !ok && 'bg-raised', drag?.id === id && id && 'opacity-40')}
+                className={cx('flex w-full select-none flex-col items-center pr-2.5 pt-2', drag?.over === String(i) && !ok && 'bg-raised', drag?.id === id && id && 'opacity-40')}
               >
-                <span className="h-9 w-5 rounded bg-star" />
-                <span className={cx('font-extrabold', ok && 'text-ok')}>{i + 1}</span>
-                <span className="relative flex h-32 w-full justify-center">
+                <span className="h-7 w-5 rounded-b-sm rounded-t bg-star" />
+                <span className={cx('font-bold tabular-nums', ok && 'text-ok')}>{i + 1}</span>
+                <span className="relative flex h-28 w-full justify-center">
                   {wire
-                    ? <><span className="w-3.5" style={paint(wire)} /><span className="absolute left-[calc(50%+7px)] top-1 font-bold leading-none [writing-mode:vertical-rl]">{tr(wire.text)}</span></>
-                    : <span className="w-3.5 border-2 border-b-0 border-dashed border-line" />}
+                    ? <><span className="w-3" style={paint(wire)} /><span className="absolute left-[calc(50%+8px)] top-0.5 font-semibold leading-none [writing-mode:vertical-rl]">{tr(wire.text)}</span></>
+                    : <span className="w-3 border-2 border-b-0 border-dashed border-edge" />}
                 </span>
               </button>
             </li>
@@ -86,13 +85,13 @@ export default function Crimping({ config, hintsLeft = 0, onComplete }) {
       </ol>
 
       {tray.length > 0 && (
-        <div role="group" aria-label={t('cr.wires')} className="sticky bottom-0 z-10 -mx-4 mt-3 grid grid-cols-2 gap-2 border-t border-raised bg-night px-4 py-3 sm:mx-0 sm:grid-cols-4 sm:rounded-2xl sm:border-0">
+        <div role="group" aria-label={t('cr.wires')} className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
           {tray.map((id, n) => (
             <button
               key={id} type="button" data-next={n === 0 || undefined} onPointerDown={start(id)} onClick={() => fill(id)}
-              className={cx('flex min-h-11 cursor-grab select-none items-center overflow-hidden rounded-xl bg-ink text-left font-bold leading-tight text-night', drag?.id === id && 'opacity-40')}
+              className={cx('tile min-h-11 overflow-hidden', drag?.id === id && 'opacity-40')}
             >
-              <span data-grip className="mr-2 min-h-11 w-9 shrink-0 touch-none self-stretch" style={paint(byId(id), 45)} />
+              <span data-grip className="mr-2.5 w-9 shrink-0 touch-none self-stretch" style={paint(byId(id), 45)} />
               {tr(byId(id).text)}
             </button>
           ))}

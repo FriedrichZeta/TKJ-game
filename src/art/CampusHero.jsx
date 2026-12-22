@@ -10,8 +10,7 @@ export default function CampusHero({ label, className }) {
   return (
     <svg viewBox="0 0 400 330" role="img" aria-label={label} className={className}>
       {STARS.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i % 3 ? 1.5 : 2.5} fill="#bfd0f2" />)}
-      <clipPath id="ground"><rect y="200" width="400" height="130" rx="28" /></clipPath>
-      <path clipPath="url(#ground)" d="M0 268q100-26 200-14t200-6v82H0z" fill="#0a1b3d" />
+      <path d="M-800 262q400-40 800 4 100-26 200-14t200-6q400-30 800 10v100h-2000z" fill="#0a1a3f" />
       {PINS.map(({ color, striped }, i) => {
         const x = 154 + i * 13.1, end = 26 + i * 49.7
         const d = `M${x} 78V136C${x} 210 ${end} 196 ${end} 282`
@@ -28,7 +27,7 @@ export default function CampusHero({ label, className }) {
       {PINS.map((_, i) => <rect key={i} x={149.5 + i * 13.1} y="30" width="9" height="34" rx="2" fill="#ffd166" />)}
       <path d="M147 34v52" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".7" />
       {PINS.map((_, i) => <Building key={i} id={i + 1} lit x={i * 49.7 + 1} y={i % 2 ? 268 : 254} width="50" height="46" />)}
-      <path clipPath="url(#ground)" d="M0 312h400v18H0z" fill="#071430" />
+      <path d="M-800 311h2000v30H-800z" fill="#07142f" />
     </svg>
   )
 }

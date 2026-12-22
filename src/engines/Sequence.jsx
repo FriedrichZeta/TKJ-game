@@ -18,15 +18,18 @@ export default function Sequence({ config, hintsLeft = 0, onComplete }) {
     useSlots(config.items, i => ({ key: 'sq.position', vars: { n: number(i) } }))
   const [shown, setShown] = useState(0)
   const wrong = last?.wrong
+  // Show what is placed plus the next free slot, so slots and tray fit one phone screen.
+  const upTo = Math.max(slots.indexOf(null), slots.findLastIndex(Boolean))
 
   return (
-    <div ref={root}>
-      <h2 className="text-xl font-bold leading-snug">{tr(config.prompt)}</h2>
-      {!done && <p className="mt-1 text-mute">{t('sq.how')}</p>}
+    <div ref={root} className="flex grow flex-col">
+      <h2 className="text-[1.375rem] font-bold leading-tight">{tr(config.prompt)}</h2>
+      {!last && tray.length === total && <p className="mt-1 text-mute">{t('sq.how')}</p>}
 
-      <p className="mt-4 font-bold text-mute">{tr(config.first)}</p>
+      <p className="mt-4 text-mute">{tr(config.first)}</p>
       <ol className="my-1 grid gap-1.5">
         {slots.map((id, i) => {
+          if (i > upTo) return null
           const ok = locked.has(id)
           const item = id && tr(byId(id).text)
           return (
@@ -38,26 +41,26 @@ export default function Sequence({ config, hintsLeft = 0, onComplete }) {
                 aria-label={t(ok ? 'sq.slotLocked' : id ? 'sq.slotFilled' : 'sq.slot', { n: number(i), item })}
                 className={cx('slot', id && 'slot-full', ok && 'slot-ok', drag?.over === String(i) && !ok && 'drop-over', drag?.id === id && id && 'opacity-40')}
               >
-                <span className="w-6 shrink-0 text-center text-lg font-extrabold">{number(i)}</span>
+                <span className="w-6 shrink-0 text-center font-bold tabular-nums">{number(i)}</span>
                 <span className="grow">{item}</span>
                 {ok && <Check aria-hidden className="shrink-0 text-ok" />}
-                {id && !ok && <span data-grip className="-my-2 -mr-2 grid size-11 shrink-0 touch-none place-items-center"><GripVertical aria-hidden /></span>}
+                {id && !ok && <span data-grip className="-my-2 -mr-1 grid size-11 shrink-0 touch-none place-items-center"><GripVertical aria-hidden /></span>}
               </button>
             </li>
           )
         })}
       </ol>
-      <p className="font-bold text-mute">{tr(config.last)}</p>
+      {done && <p className="text-mute">{tr(config.last)}</p>}
 
       {tray.length > 0 && (
-        <div role="group" aria-label={t('sq.items')} className="sticky bottom-0 z-10 -mx-4 mt-3 flex flex-wrap gap-2 bg-night px-4 py-3 sm:mx-0 sm:rounded-2xl">
+        <div role="group" aria-label={t('sq.items')} className="mt-4 grid gap-1.5">
           {tray.map((id, n) => (
             <button
               key={id} type="button" data-next={n === 0 || undefined} onPointerDown={start(id)}
               onClick={() => fill(id)}
-              className={cx('flex min-h-12 cursor-grab select-none items-center rounded-xl bg-ink py-1 pr-4 text-left font-bold text-night', drag?.id === id && 'opacity-40')}
+              className={cx('tile py-1 pr-4', drag?.id === id && 'opacity-40')}
             >
-              <span data-grip className="grid h-11 w-9 shrink-0 touch-none place-items-center text-panel"><GripVertical size={20} aria-hidden /></span>
+              <span data-grip className="grid h-9 w-9 shrink-0 touch-none place-items-center text-mute"><GripVertical size={20} aria-hidden /></span>
               {tr(byId(id).text)}
             </button>
           ))}

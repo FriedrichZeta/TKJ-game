@@ -61,13 +61,13 @@ export default function Quiz({ config, hintsLeft = 0, onComplete }) {
     : q.options && orders[index].map(i => ({ v: i, text: tr(q.options[i]), right: q.answer.includes(i) }))
 
   return (
-    <form onSubmit={submit} data-kind={q.kind}>
+    <form onSubmit={submit} data-kind={q.kind} className="flex grow flex-col">
       <p className="text-mute">{t('qz.count', { n: index + 1, total })}</p>
-      <h2 id="qz-text" className="mt-1 text-xl font-bold leading-snug">{tr(q.text)}</h2>
+      <h2 id="qz-text" className="mt-1 text-[1.375rem] font-bold leading-tight">{tr(q.text)}</h2>
       {q.type === 'multi' && <p className="mt-1 text-mute">{t('qz.multi')}</p>}
 
       {options ? (
-        <div role={q.type === 'multi' ? 'group' : 'radiogroup'} aria-labelledby="qz-text" className={cx('mt-4 grid gap-3', q.type === 'tf' && 'grid-cols-2')}>
+        <div role={q.type === 'multi' ? 'group' : 'radiogroup'} aria-labelledby="qz-text" className={cx('mt-5 grid gap-2', q.type === 'tf' && 'grid-cols-2')}>
           {options.map(o => {
             const on = picked.includes(o.v)
             const mark = checked && (o.right ? 'right' : on ? 'wrong' : null)
@@ -75,7 +75,7 @@ export default function Quiz({ config, hintsLeft = 0, onComplete }) {
               <label key={`${q.id}-${o.v}`} className={cx('option', on && 'option-on', mark && `option-${mark}`, checked && 'cursor-default')}>
                 <input
                   type={q.type === 'multi' ? 'checkbox' : 'radio'} name={q.id} checked={on} disabled={checked}
-                  onChange={() => toggle(o.v)} className="size-5 shrink-0 accent-cable"
+                  onChange={() => toggle(o.v)} className="pick"
                 />
                 <span className="grow">{o.text}</span>
                 {mark === 'right' && <Check aria-hidden className="shrink-0 text-ok" />}
@@ -85,7 +85,7 @@ export default function Quiz({ config, hintsLeft = 0, onComplete }) {
           })}
         </div>
       ) : (
-        <label className="mt-4 grid gap-1.5 font-bold">
+        <label className="mt-5 grid gap-1.5 font-semibold">
           {t('qz.answer')}
           <input
             key={q.id} className="input" value={text} onChange={e => setText(e.target.value)} readOnly={checked}

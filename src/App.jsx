@@ -63,12 +63,13 @@ function useRoute(progress) {
 function Tabs({ active, go }) {
   const { t } = useI18n()
   return (
-    <nav aria-label={t('nav.label')} className="fixed inset-x-0 bottom-0 z-20 border-t border-raised bg-night pb-[env(safe-area-inset-bottom)]">
-      <div className="mx-auto grid max-w-md grid-cols-2">
+    <nav aria-label={t('nav.label')} className="fixed inset-x-0 bottom-0 z-20 bg-night pb-[env(safe-area-inset-bottom)] md:static md:order-first md:pb-0">
+      <div className="mx-auto grid max-w-md grid-cols-2 md:flex md:max-w-5xl md:items-center md:justify-end md:gap-6 md:px-4">
+        <span aria-hidden className="hidden grow text-xl font-bold md:block">NetQuest</span>
         {TABS.map(([name, Icon]) => (
           <button
             key={name} type="button" aria-current={active === name ? 'page' : undefined} onClick={() => go({ name })}
-            className={cx('flex min-h-16 items-center justify-center gap-2 font-bold -outline-offset-4', active === name ? 'text-cable' : 'text-mute')}
+            className={cx('flex min-h-16 items-center justify-center gap-2 border-t-2 font-semibold -outline-offset-4 md:border-b-2 md:border-t-0 md:px-2', active === name ? 'border-ink text-ink' : 'border-transparent text-mute')}
           >
             <Icon aria-hidden /> {t(`nav.${name}`)}
           </button>
@@ -96,13 +97,13 @@ function Shell({ route, go, guard, setLang }) {
 
   if (!ready) return <p role="status" className="p-6">{t('app.loading')}</p>
   return (
-    <>
+    <div className="flex min-h-dvh flex-col">
       {progress && !persistent && <p role="alert" className="bg-hint px-4 py-2 text-center font-bold text-night">{t('store.memory')}</p>}
-      <main className={cx('mx-auto w-full px-4', tabs ? 'pb-28' : 'pb-10')}>
+      <main className={cx('flex w-full grow flex-col', tabs && 'pb-16 md:pb-0')}>
         <Screen key={routeKey} route={route} go={go} guard={guard} setLang={setLang} />
       </main>
       {tabs && <Tabs active={route.name === 'profile' ? 'profile' : 'map'} go={go} />}
-    </>
+    </div>
   )
 }
 

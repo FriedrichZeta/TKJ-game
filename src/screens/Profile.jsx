@@ -6,12 +6,12 @@ import { builtLevels } from '../content/registry.js'
 import { useI18n } from '../i18n/index.jsx'
 import { encodeProgress, nextTitle, titleFor } from '../store/progress.js'
 import { useGame } from '../store/GameStore.jsx'
-import { Bar, Button, Dialog, Field, LangPicker, Title } from '../ui/index.jsx'
+import { Bar, Button, Dialog, Field, LangPicker, Sheet, Title, cx } from '../ui/index.jsx'
 import ImportProgress from './ImportProgress.jsx'
 
 const Panel = ({ title, children }) => (
-  <section className="grid content-start gap-3 rounded-2xl bg-panel p-4">
-    <h2 className="text-xl font-extrabold">{title}</h2>
+  <section className="grid min-w-0 content-start gap-3">
+    <h2 className="text-[1.375rem] font-bold">{title}</h2>
     {children}
   </section>
 )
@@ -35,7 +35,7 @@ function ExportPanel({ progress }) {
       <Field label={t('prof.code')} help={t('prof.exportText')}>
         {props => <textarea {...props} ref={box} readOnly rows={3} className="input break-all font-mono" value={encodeProgress(progress)} onFocus={e => e.target.select()} />}
       </Field>
-      <Button onClick={copy}>{status === 'copied' ? <Check aria-hidden /> : <Copy aria-hidden />} {t(status === 'copied' ? 'prof.copied' : 'prof.copy')}</Button>
+      <Button kind="second" onClick={copy}>{status === 'copied' ? <Check aria-hidden /> : <Copy aria-hidden />} {t(status === 'copied' ? 'prof.copied' : 'prof.copy')}</Button>
       <p role="status" className={status === 'manual' ? 'text-hint' : 'sr-only'}>{status && t(status === 'manual' ? 'prof.copyManual' : 'prof.copied')}</p>
     </Panel>
   )
@@ -54,53 +54,53 @@ export default function Profile({ go, setLang }) {
   const mastery = Object.entries(domainMastery)
 
   return (
-    <div className="mx-auto max-w-4xl py-4">
-      <section className="rounded-3xl bg-night p-4 sm:p-6">
+    <>
+      <header className="band max-w-4xl pb-7 pt-5 md:pt-10">
         <div className="flex items-center gap-4">
-          <Avatar id={profile.avatar} className="size-24 shrink-0" />
-          <div className="min-w-0">
+          <Avatar id={profile.avatar} className="size-20 shrink-0 md:size-24" />
+          <div className="min-w-0 grow">
             <Title className="break-words">{profile.name}</Title>
-            <p className="text-lg font-bold text-cable">{t(`title.${title.id}`)}</p>
+            <p className="font-semibold">{t(`title.${title.id}`)}</p>
             <p className="text-mute">{t(`track.${profile.track}`)}{profile.classCode && ` · ${profile.classCode}`}</p>
           </div>
+          <button type="button" className="btn-icon self-start bg-panel" aria-label={t('prof.edit')} title={t('prof.edit')} onClick={() => go({ name: 'onboarding' })}><Pencil size={20} aria-hidden /></button>
         </div>
-        <div className="mt-4 rounded-2xl bg-panel p-4">
-          <div className="mb-2 flex flex-wrap justify-between gap-x-4">
-            <b className="text-star">{t('xp', { n: xp })}</b>
-            <span>{next ? t('prof.toNext', { n: next.xp - xp, title: t(`title.${next.id}`) }) : t('prof.top')}</span>
-          </div>
+        <dl className="mt-6 grid grid-cols-[auto_auto_1fr] gap-x-8 md:gap-x-12">
+          {[[t('prof.xp'), xp, 'text-star'], [t('prof.stars'), `${stars}/${builtLevels.size * 3}`], [t('prof.levels'), `${played.filter(l => l.stars).length}/${builtLevels.size}`]].map(([label, value, color]) => (
+            <div key={label} className="flex flex-col-reverse"><dt className="text-mute">{label}</dt><dd className={cx('text-3xl font-bold tabular-nums', color)}>{value}</dd></div>
+          ))}
+        </dl>
+        <div className="mt-5">
           <Bar label={t('xp', { n: xp })} value={next ? (xp - title.xp) / (next.xp - title.xp) : 1} />
-          <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-1">
-            <div className="flex gap-2"><dt className="text-mute">{t('prof.stars')}</dt><dd className="font-bold">{stars}/{builtLevels.size * 3}</dd></div>
-            <div className="flex gap-2"><dt className="text-mute">{t('prof.levels')}</dt><dd className="font-bold">{played.filter(l => l.stars).length}/{builtLevels.size}</dd></div>
-          </dl>
+          <p className="mt-2 text-mute">{next ? t('prof.toNext', { n: next.xp - xp, title: t(`title.${next.id}`) }) : t('prof.top')}</p>
         </div>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Button kind="second" onClick={() => go({ name: 'onboarding' })}><Pencil size={20} aria-hidden /> {t('prof.edit')}</Button>
-          <LangPicker value={lang} onChange={setLang} />
-        </div>
-      </section>
+        <div className="mt-5"><LangPicker value={lang} onChange={setLang} /></div>
+      </header>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <div className="md:col-span-2">
-          <Panel title={t('prof.mastery')}>
-            {mastery.length ? mastery.map(([d, v]) => (
-              <div key={d}>
-                <p className="mb-1 flex justify-between gap-3"><span>{tr(frameworks.domains[d])}</span><b>{Math.round(v * 100)}%</b></p>
-                <Bar label={tr(frameworks.domains[d])} value={v} />
-              </div>
-            )) : (
-              <>
-                <p className="text-mute">{t('prof.masteryEmpty')}</p>
-                <Button className="justify-self-start" onClick={() => go({ name: 'map' })}>{t('prof.play')}</Button>
-              </>
-            )}
-          </Panel>
+      <Sheet className="max-w-4xl gap-10">
+        <Panel title={t('prof.mastery')}>
+          {mastery.length ? (
+            <div className="grid gap-x-10 gap-y-4 md:grid-cols-2">
+              {mastery.map(([d, v]) => (
+                <div key={d}>
+                  <p className="mb-1.5 flex justify-between gap-3"><span>{tr(frameworks.domains[d])}</span><span className="font-semibold tabular-nums">{Math.round(v * 100)}%</span></p>
+                  <Bar label={tr(frameworks.domains[d])} value={v} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              <p className="text-mute">{t('prof.masteryEmpty')}</p>
+              <Button className="justify-self-start" onClick={() => go({ name: 'map' })}>{t('prof.play')}</Button>
+            </>
+          )}
+        </Panel>
+        <div className="grid gap-10 border-t border-line pt-8 md:grid-cols-2">
+          <ExportPanel progress={progress} key={`x${imports}`} />
+          <Panel title={t('imp.title')}><ImportProgress key={imports} onDone={() => { setImports(imports + 1); window.scrollTo(0, 0) }} /></Panel>
         </div>
-        <ExportPanel progress={progress} key={`x${imports}`} />
-        <Panel title={t('imp.title')}><ImportProgress key={imports} onDone={() => { setImports(imports + 1); window.scrollTo(0, 0) }} /></Panel>
-      </div>
-      <button type="button" className="btn-link mt-4 text-bad" onClick={() => setDeleting(true)}>{t('prof.reset')}</button>
+        <div className="border-t border-line pt-4"><button type="button" className="btn-link text-bad" onClick={() => setDeleting(true)}>{t('prof.reset')}</button></div>
+      </Sheet>
 
       <Dialog
         open={deleting} onClose={() => setDeleting(false)} title={t('prof.reset')}
@@ -111,6 +111,6 @@ export default function Profile({ go, setLang }) {
       >
         {t('prof.resetText', { name: profile.name })}
       </Dialog>
-    </div>
+    </>
   )
 }

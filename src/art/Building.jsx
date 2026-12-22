@@ -72,8 +72,8 @@ export default function Building({ id, lit, ...props }) {
   const [a, b] = HUES[id]
   return (
     <svg viewBox="0 0 160 136" aria-hidden {...props}>
-      <ellipse cx="80" cy="130" rx="74" ry="6" fill="#071430" opacity=".6" />
-      <g style={lit ? undefined : { filter: 'saturate(.45) brightness(.62)' }}>
+      <ellipse cx="80" cy="130" rx="74" ry="6" fill="#07142f" opacity=".55" />
+      <g style={lit ? undefined : { filter: 'grayscale(1) contrast(.6) brightness(.5) sepia(1) hue-rotate(186deg) saturate(2.4)' }}>
         <Shape id={id} a={a} b={b} win={lit ? '#ffe1a0' : '#2b4478'} />
       </g>
     </svg>

@@ -6,7 +6,7 @@ import { shuffle } from '../engines/shared.jsx'
 import { useI18n } from '../i18n/index.jsx'
 import { MAX_HINTS, titleFor } from '../store/progress.js'
 import { useGame } from '../store/GameStore.jsx'
-import { BackButton, Button, Dialog, Title, cx } from '../ui/index.jsx'
+import { BackButton, Button, Dialog, Sheet, Title, cx } from '../ui/index.jsx'
 
 /** The level's stages plus its closing quiz. Pre-test questions are left out when enough others remain. */
 export function buildSteps(level, skip = []) {
@@ -56,23 +56,23 @@ export default function Arena({ route, go, guard }) {
   }
 
   return (
-    <div ref={root} className="mx-auto max-w-2xl py-4">
-      <header className="flex items-center gap-3">
-        <BackButton close label={t('nav.close')} onClick={() => setQuitting(true)} />
+    <div ref={root} className="flex grow flex-col">
+      <header className="band flex max-w-2xl items-center gap-2 pb-4 pt-3 md:pb-6 md:pt-8">
+        <span className="-ml-2"><BackButton close label={t('nav.close')} onClick={() => setQuitting(true)} /></span>
         <div className="min-w-0 grow">
-          <Title className="text-base">
-            <span className="block font-normal text-mute">{t('arena.step', { n: index + 1, total: steps.length })}</span>
-            {step.quiz ? t('arena.quiz') : tr(getEntry(levelId).title)}
+          <Title size="text-base leading-snug" className="flex items-baseline justify-between gap-3 tracking-normal">
+            <span className="min-w-0">{step.quiz ? t('arena.quiz') : tr(getEntry(levelId).title)}</span>
+            <span className="shrink-0 font-normal text-mute">{t('arena.step', { n: index + 1, total: steps.length })}</span>
           </Title>
-          <div aria-hidden className="mt-1.5 flex gap-1.5">
-            {steps.map((_, i) => <span key={i} className={cx('h-2 grow rounded-full', i < index ? 'bg-ok' : i === index ? 'bg-cable' : 'bg-night')} />)}
+          <div aria-hidden className="mt-2 flex gap-1.5">
+            {steps.map((_, i) => <span key={i} className={cx('h-1.5 grow rounded-full', i < index ? 'bg-ok' : i === index ? 'bg-ink' : 'bg-raised')} />)}
           </div>
         </div>
       </header>
 
-      <div className="mt-5">
+      <Sheet bar>
         <Engine key={index} config={step.config} hintsLeft={MAX_HINTS - sum(results, 'hintsUsed')} onComplete={complete} />
-      </div>
+      </Sheet>
 
       <Dialog
         open={quitting} onClose={() => setQuitting(false)} title={t('arena.quitTitle')}
