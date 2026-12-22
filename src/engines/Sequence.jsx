@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Check, GripVertical } from 'lucide-react'
 import { useI18n } from '../i18n/index.jsx'
 import { Button, Feedback, cx } from '../ui/index.jsx'
-import { EngineFooter, Ghost, scramble, useDrag, useElapsed } from './shared.jsx'
+import { EngineFooter, Ghost, useElapsed } from './shared.jsx'
+import { useSlots } from './useSlots.js'
 
 /**
  * SQ engine. config: {prompt, items (in the right order), first, last, countDown, hints}.
@@ -12,59 +13,11 @@ import { EngineFooter, Ghost, scramble, useDrag, useElapsed } from './shared.jsx
 export default function Sequence({ config, hintsLeft = 0, onComplete }) {
   const { t, tr } = useI18n()
   const elapsed = useElapsed()
-  const { items } = config
-  const total = items.length
-  const byId = id => items.find(i => i.id === id)
-  const [pile] = useState(() => scramble(items.map(i => i.id)))
-  const [slots, setSlots] = useState(() => Array(total).fill(null))
-  const [locked, setLocked] = useState(() => new Set())
-  const [first, setFirst] = useState(null) // {score, mistakes} from the first check
-  const [wrong, setWrong] = useState(null) // ids that were wrong in the latest check
+  const number = i => (config.countDown ? config.items.length - i : i + 1)
+  const { root, total, byId, slots, locked, first, last, tray, done, drag, start, check, fill, takeBack } =
+    useSlots(config.items, i => ({ key: 'sq.position', vars: { n: number(i) } }))
   const [shown, setShown] = useState(0)
-
-  const tray = pile.filter(id => !slots.includes(id))
-  const done = locked.size === total
-  const number = i => (config.countDown ? total - i : i + 1)
-
-  /** Puts an item in a slot; an item already there swaps places or goes back to the tray. */
-  function put(id, slot) {
-    if (locked.has(slots[slot])) return
-    setSlots(s => {
-      const next = [...s]
-      const from = next.indexOf(id)
-      if (from >= 0) next[from] = next[slot]
-      next[slot] = id
-      return next
-    })
-  }
-  const { drag, start } = useDrag((id, slot) => put(id, Number(slot)))
-
-  // The pressed button disappears or goes disabled, so hand focus to the next step.
-  const root = useRef(null)
-  const refocus = useRef(false)
-  useEffect(() => {
-    if (!refocus.current) return
-    refocus.current = false
-    root.current.querySelector('[data-next]')?.focus({ preventScroll: true })
-  })
-
-  function check() {
-    refocus.current = true
-    const right = slots.filter((id, i) => id === items[i].id)
-    const bad = slots.filter((id, i) => id !== items[i].id)
-    if (!first) {
-      setFirst({
-        score: right.length,
-        mistakes: bad.map(id => {
-          const place = i => ({ key: 'sq.position', vars: { n: number(i) } })
-          return { id, prompt: byId(id).text, given: [place(slots.indexOf(id))], correct: [place(items.findIndex(x => x.id === id))], explain: byId(id).explain }
-        }),
-      })
-    }
-    setLocked(new Set(right))
-    setWrong(bad)
-    setSlots(s => s.map((id, i) => (id === items[i].id ? id : null)))
-  }
+  const wrong = last?.wrong
 
   return (
     <div ref={root}>
@@ -81,7 +34,7 @@ export default function Sequence({ config, hintsLeft = 0, onComplete }) {
               <button
                 type="button" data-drop={i} disabled={ok || !id}
                 onPointerDown={id && !ok ? start(id) : undefined}
-                onClick={() => { refocus.current = true; setSlots(s => s.map(x => (x === id ? null : x))) }}
+                onClick={() => takeBack(id)}
                 aria-label={t(ok ? 'sq.slotLocked' : id ? 'sq.slotFilled' : 'sq.slot', { n: number(i), item })}
                 className={cx('slot', id && 'slot-full', ok && 'slot-ok', drag?.over === String(i) && !ok && 'drop-over', drag?.id === id && id && 'opacity-40')}
               >
@@ -101,7 +54,7 @@ export default function Sequence({ config, hintsLeft = 0, onComplete }) {
           {tray.map((id, n) => (
             <button
               key={id} type="button" data-next={n === 0 || undefined} onPointerDown={start(id)}
-              onClick={() => { refocus.current = true; put(id, slots.indexOf(null)) }}
+              onClick={() => fill(id)}
               className={cx('flex min-h-12 cursor-grab select-none items-center rounded-xl bg-ink py-1 pr-4 text-left font-bold text-night', drag?.id === id && 'opacity-40')}
             >
               <span data-grip className="grid h-11 w-9 shrink-0 touch-none place-items-center text-panel"><GripVertical size={20} aria-hidden /></span>

@@ -48,8 +48,8 @@ export default function Results({ route, go }) {
       <section className="mt-7">
         <h2 className="text-xl font-extrabold">{r.mistakes.length ? t('res.mistakes') : t('res.noMistakes')}</h2>
         <ul className="mt-3 grid gap-3">
-          {r.mistakes.map(m => (
-            <li key={m.id} className="rounded-2xl bg-panel p-4">
+          {r.mistakes.map((m, i) => (
+            <li key={i} className="rounded-2xl bg-panel p-4">
               <p className="font-bold">{say(m.prompt)}</p>
               <p className="mt-1"><span className="font-bold text-bad">{t('res.yours')}</span> {list(m.given)}</p>
               <p><span className="font-bold text-ok">{t('res.correct')}</span> {list(m.correct)}</p>

@@ -6,79 +6,129 @@
       "track": "beginner",
       "domains": ["NETF"],
       "objectives": ["NetPlus-1.1"],
-      "briefing": {
-        "en": "A customer says “the network is down”, and that could mean a hundred things. We search layer by layer, so nobody guesses. Learn the layers and you will speak the same language as every technician here.",
-        "id": "Pelanggan bilang “jaringannya mati”, padahal artinya bisa seratus hal. Kita mencarinya lapis demi lapis supaya tidak menebak-nebak. Kuasai lapisannya, dan kamu akan bicara bahasa yang sama dengan semua teknisi di sini."
-      },
-      "mission": {
-        "en": "Build the seven-layer stack, then file nine networking terms under the right layer.",
-        "id": "Susun tujuh lapisan, lalu tempatkan sembilan istilah jaringan di lapisan yang tepat."
-      },
+      "briefing": {"en": "A customer says “the network is down”, and that could mean a hundred things. We search layer by layer, so nobody guesses. Learn the layers and you will speak the same language as every technician here.", "id": "Pelanggan bilang “jaringannya mati”, padahal artinya bisa seratus hal. Kita mencarinya lapis demi lapis supaya tidak menebak-nebak. Kuasai lapisannya, dan kamu akan bicara bahasa yang sama dengan semua teknisi di sini."},
+      "mission": {"en": "Build the seven-layer stack, then file nine networking terms under the right layer.", "id": "Susun tujuh lapisan, lalu tempatkan sembilan istilah jaringan di lapisan yang tepat."},
       "cards": [
         {
           "svg": "osi",
           "title": {"en": "Seven layers, seven jobs", "id": "Tujuh lapisan, tujuh tugas"},
-          "body": {
-            "en": "The OSI model splits communication into seven layers, and each one serves the layer above it. From 7 down to 1 they are Application, Presentation, Session, Transport, Network, Data Link, and Physical.",
-            "id": "Model OSI membagi komunikasi menjadi tujuh lapisan, dan setiap lapisan melayani lapisan di atasnya. Dari 7 ke 1: Application, Presentation, Session, Transport, Network, Data Link, dan Physical."
-          },
-          "example": {
-            "en": "No link light on the port? Start at layer 1: check the cable.",
-            "id": "Lampu link di port mati? Mulai dari lapisan 1: periksa kabelnya."
-          }
+          "body": {"en": "The OSI model splits communication into seven layers, and each one serves the layer above it. From 7 down to 1 they are Application, Presentation, Session, Transport, Network, Data Link, and Physical.", "id": "Model OSI membagi komunikasi menjadi tujuh lapisan, dan setiap lapisan melayani lapisan di atasnya. Dari 7 ke 1: Application, Presentation, Session, Transport, Network, Data Link, dan Physical."},
+          "example": {"en": "No link light on the port? Start at layer 1: check the cable.", "id": "Lampu link di port mati? Mulai dari lapisan 1: periksa kabelnya."}
         },
         {
           "svg": "tcpip",
           "title": {"en": "TCP/IP uses four", "id": "TCP/IP memakai empat"},
-          "body": {
-            "en": "Real networks run on the TCP/IP model: Application, Transport, Internet, and Link. Its Application layer covers OSI layers 5 to 7, and its Link layer covers layers 1 and 2. Some books call the Link layer Network Access.",
-            "id": "Jaringan nyata berjalan dengan model TCP/IP: Application, Transport, Internet, dan Link. Lapisan Application mencakup lapisan OSI 5 sampai 7, dan lapisan Link mencakup lapisan 1 dan 2. Sebagian buku menyebut lapisan Link sebagai Network Access."
-          },
-          "example": {
-            "en": "IP works at OSI layer 3, which is the Internet layer in TCP/IP.",
-            "id": "IP bekerja di lapisan 3 OSI, yaitu lapisan Internet di TCP/IP."
-          }
+          "body": {"en": "Real networks run on the TCP/IP model: Application, Transport, Internet, and Link. Its Application layer covers OSI layers 5 to 7, and its Link layer covers layers 1 and 2. Some books call the Link layer Network Access.", "id": "Jaringan nyata berjalan dengan model TCP/IP: Application, Transport, Internet, dan Link. Lapisan Application mencakup lapisan OSI 5 sampai 7, dan lapisan Link mencakup lapisan 1 dan 2. Sebagian buku menyebut lapisan Link sebagai Network Access."},
+          "example": {"en": "IP works at OSI layer 3, which is the Internet layer in TCP/IP.", "id": "IP bekerja di lapisan 3 OSI, yaitu lapisan Internet di TCP/IP."}
         },
         {
           "svg": "pdu",
           "title": {"en": "Data gets wrapped on the way down", "id": "Data dibungkus saat turun lapisan"},
-          "body": {
-            "en": "Each layer adds its own header, which is called encapsulation. The name of the unit (PDU) changes too: data, then segment, packet, frame, and finally bits. The receiver unwraps it in reverse.",
-            "id": "Setiap lapisan menambahkan header sendiri, dan ini disebut encapsulation. Nama unitnya (PDU) juga berubah: data, lalu segment, packet, frame, dan akhirnya bit. Penerima membukanya dengan urutan terbalik."
-          },
-          "example": {
-            "en": "With UDP, the layer 4 unit is called a datagram.",
-            "id": "Pada UDP, unit di lapisan 4 disebut datagram."
-          }
+          "body": {"en": "Each layer adds its own header, which is called encapsulation. The name of the unit (PDU) changes too: data, then segment, packet, frame, and finally bits. The receiver unwraps it in reverse.", "id": "Setiap lapisan menambahkan header sendiri, dan ini disebut encapsulation. Nama unitnya (PDU) juga berubah: data, lalu segment, packet, frame, dan akhirnya bit. Penerima membukanya dengan urutan terbalik."},
+          "example": {"en": "With UDP, the layer 4 unit is called a datagram.", "id": "Pada UDP, unit di lapisan 4 disebut datagram."}
         },
         {
           "svg": "devices",
           "title": {"en": "Devices live at layers too", "id": "Perangkat juga punya lapisan"},
-          "body": {
-            "en": "A hub (layer 1) only repeats signals. A switch (layer 2) forwards frames by MAC address, and a router (layer 3) forwards packets by IP address.",
-            "id": "Hub (lapisan 1) hanya mengulang sinyal. Switch (lapisan 2) meneruskan frame berdasarkan alamat MAC, dan router (lapisan 3) meneruskan packet berdasarkan alamat IP."
-          },
-          "example": {
-            "en": "Two PCs in one LAN need only a switch. To reach another network they need a router.",
-            "id": "Dua PC dalam satu LAN cukup memakai switch. Untuk mencapai jaringan lain, keduanya butuh router."
-          }
+          "body": {"en": "A hub (layer 1) only repeats signals. A switch (layer 2) forwards frames by MAC address, and a router (layer 3) forwards packets by IP address.", "id": "Hub (lapisan 1) hanya mengulang sinyal. Switch (lapisan 2) meneruskan frame berdasarkan alamat MAC, dan router (lapisan 3) meneruskan packet berdasarkan alamat IP."},
+          "example": {"en": "Two PCs in one LAN need only a switch. To reach another network they need a router.", "id": "Dua PC dalam satu LAN cukup memakai switch. Untuk mencapai jaringan lain, keduanya butuh router."}
+        }
+      ],
+      "stages": [{"engine": "SQ", "config": "sq_osi"}, {"engine": "DD", "config": "dd_osi"}],
+      "quizPool": "q_L15",
+      "quizCount": 5
+    },
+    {
+      "id": "L18",
+      "world": 3,
+      "track": "beginner",
+      "domains": ["MEDIA", "HW"],
+      "objectives": ["NetPlus-1.5", "NetPlus-5.2", "NetPlus-5.5"],
+      "briefing": {"en": "The new desk needs a cable, and the shop is closed. Good. Every technician here makes their own first cable, and the tester tells the truth about it.", "id": "Meja baru butuh kabel, dan tokonya tutup. Bagus. Semua teknisi di sini membuat sendiri kabel pertamanya, dan tester akan berkata jujur soal hasilnya."},
+      "mission": {"en": "Put the crimping steps in order, then wire a T568B plug and a T568A plug.", "id": "Urutkan langkah crimping, lalu pasang satu konektor T568B dan satu T568A."},
+      "cards": [
+        {
+          "svg": "orders",
+          "title": {"en": "Two color orders", "id": "Dua urutan warna"},
+          "body": {"en": "TIA-568 defines two orders for the 8 wires. T568B starts with white-orange and orange. T568A swaps the orange and green pairs, and everything else stays the same.", "id": "TIA-568 menetapkan dua urutan untuk 8 kabel. T568B dimulai dari putih-oranye dan oranye. T568A menukar pasangan oranye dan hijau, sedangkan yang lain tetap sama."},
+          "example": {"en": "T568B: white-orange, orange, white-green, blue, white-blue, green, white-brown, brown.", "id": "T568B: putih-oranye, oranye, putih-hijau, biru, putih-biru, hijau, putih-cokelat, cokelat."}
+        },
+        {
+          "svg": "pairs",
+          "title": {"en": "Keep the pairs together", "id": "Jaga pasangannya tetap bersama"},
+          "body": {"en": "Each pair is twisted so that interference hits both wires equally and cancels out. That is why the green pair sits on pins 3 and 6, around the blue pair. Untwist no more than about 13 mm at the plug.", "id": "Setiap pasangan dipilin supaya gangguan mengenai kedua kabel sama besar dan saling meniadakan. Itulah sebabnya pasangan hijau ada di pin 3 dan 6, mengapit pasangan biru. Buka pilinannya paling banyak sekitar 13 mm di dekat konektor."},
+          "example": {"en": "Long untwisted ends pick up crosstalk, and the link may drop to a lower speed.", "id": "Ujung yang pilinannya terbuka terlalu panjang menimbulkan crosstalk, dan kecepatan link bisa turun."}
+        },
+        {
+          "svg": "plug",
+          "title": {"en": "A plug that survives a tug", "id": "Konektor yang tahan ditarik"},
+          "body": {"en": "Push the wires in until you see all 8 tips at the front of the plug. The jacket must reach inside too, so the plug clamps the jacket and not the thin wires.", "id": "Dorong kabel sampai kedelapan ujungnya terlihat di bagian depan konektor. Jaketnya juga harus ikut masuk, supaya yang terjepit adalah jaket, bukan kabel kecilnya."},
+          "example": {"en": "Tug the cable gently after crimping. If the jacket slides out, cut the plug off and start again.", "id": "Tarik kabel perlahan setelah crimping. Kalau jaketnya lepas, potong konektornya dan ulangi."}
+        },
+        {
+          "svg": "tester",
+          "title": {"en": "What the tester tells you", "id": "Apa kata tester"},
+          "body": {"en": "A tester sends a signal down each wire and shows which pin lights at the far end. The same order on both ends makes a straight-through cable. T568A on one end and T568B on the other makes a crossover.", "id": "Tester mengirim sinyal lewat setiap kabel dan menunjukkan pin mana yang menyala di ujung sana. Urutan yang sama di kedua ujung menghasilkan kabel straight-through. T568A di satu ujung dan T568B di ujung lain menghasilkan crossover."},
+          "example": {"en": "Light 3 stays dark? Wire 3 is broken or doesn’t reach its contact.", "id": "Lampu 3 tidak menyala? Kabel 3 putus atau tidak menyentuh kontaknya."}
         }
       ],
       "stages": [
-        {"engine": "SQ", "config": "sq_osi"},
-        {"engine": "DD", "config": "dd_osi"}
+        {"engine": "SQ", "config": "sq_crimp"},
+        {"engine": "CR", "config": "cr_568b"},
+        {"engine": "CR", "config": "cr_568a"}
       ],
-      "quizPool": "q_L15",
+      "quizPool": "q_L18",
+      "quizCount": 5
+    },
+    {
+      "id": "L20",
+      "world": 3,
+      "track": "beginner",
+      "domains": ["ADDR"],
+      "objectives": ["NetPlus-1.7", "NetPlus-1.4"],
+      "briefing": {"en": "Three new PCs arrived, and none of them can talk to anything yet. They need an address, a mask, and a way out. Get one number wrong and that desk calls me all afternoon.", "id": "Tiga PC baru sudah datang, tetapi belum ada yang bisa berkomunikasi. Mereka butuh alamat, mask, dan jalan keluar. Salah satu angka saja, dan meja itu akan meneleponku sepanjang sore."},
+      "mission": {"en": "Sort eight addresses by type, then fill in the network settings of three PCs.", "id": "Kelompokkan delapan alamat menurut jenisnya, lalu isi pengaturan jaringan tiga PC."},
+      "cards": [
+        {
+          "svg": "anatomy",
+          "title": {"en": "Two parts in one address", "id": "Dua bagian dalam satu alamat"},
+          "body": {"en": "An IPv4 address is 32 bits, written as four octets from 0 to 255. The subnet mask marks which part names the network and which part names the host. /24 is a short way to write 255.255.255.0.", "id": "Alamat IPv4 terdiri dari 32 bit, ditulis sebagai empat oktet dari 0 sampai 255. Subnet mask menandai bagian mana yang menunjukkan network dan mana yang menunjukkan host. /24 adalah cara singkat menulis 255.255.255.0."},
+          "example": {"en": "In 192.168.5.20/24 the network is 192.168.5.0, and the host is number 20.", "id": "Pada 192.168.5.20/24, network-nya 192.168.5.0 dan host-nya nomor 20."}
+        },
+        {
+          "svg": "classes",
+          "title": {"en": "Classes A, B, and C", "id": "Kelas A, B, dan C"},
+          "body": {"en": "The first octet used to decide the size of a network. Class A runs from 1 to 126, class B from 128 to 191, and class C from 192 to 223. Networks today set the mask freely (CIDR), but the class names are still used.", "id": "Dulu oktet pertama menentukan ukuran network. Kelas A dari 1 sampai 126, kelas B dari 128 sampai 191, dan kelas C dari 192 sampai 223. Sekarang mask diatur bebas (CIDR), tetapi nama kelasnya masih dipakai."},
+          "example": {"en": "172.16.5.10 starts with 172, so it is class B. Its default mask is 255.255.0.0.", "id": "172.16.5.10 diawali 172, jadi termasuk kelas B. Mask bawaannya 255.255.0.0."}
+        },
+        {
+          "svg": "ranges",
+          "title": {"en": "Private inside, public outside", "id": "Privat di dalam, publik di luar"},
+          "body": {"en": "Anyone may use 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16 inside their own network. Internet routers don’t carry these private addresses, so your router translates them to a public one (NAT).", "id": "Siapa pun boleh memakai 10.0.0.0/8, 172.16.0.0/12, dan 192.168.0.0/16 di jaringannya sendiri. Router di internet tidak meneruskan alamat privat ini, jadi router-mu menerjemahkannya ke alamat publik (NAT)."},
+          "example": {"en": "172.16.0.0/12 covers 172.16 up to 172.31. An address such as 172.32.0.5 is already public.", "id": "172.16.0.0/12 mencakup 172.16 sampai 172.31. Alamat seperti 172.32.0.5 sudah termasuk publik."}
+        },
+        {
+          "svg": "settings",
+          "title": {"en": "What a PC needs", "id": "Apa yang dibutuhkan PC"},
+          "body": {"en": "Give each PC its own IP address, the subnet mask of its network, and a default gateway. The gateway is the router’s address in the same network, and the PC uses it for everything outside.", "id": "Setiap PC butuh alamat IP sendiri, subnet mask jaringannya, dan default gateway. Gateway adalah alamat router di network yang sama, dan PC memakainya untuk semua tujuan di luar."},
+          "example": {"en": "An address that starts with 169.254 means the PC asked for one automatically (DHCP) and got no answer.", "id": "Alamat yang diawali 169.254 berarti PC sudah meminta alamat otomatis (DHCP) tetapi tidak mendapat jawaban."}
+        },
+        {
+          "svg": "sharing",
+          "title": {"en": "Share files and printers", "id": "Berbagi file dan printer"},
+          "body": {"en": "Once PCs can reach each other, they can share. File and printer sharing in Windows uses SMB on TCP port 445. If sharing fails, first ping the other PC, then check the firewall and the permissions.", "id": "Setelah bisa saling terhubung, PC bisa berbagi. Berbagi file dan printer di Windows memakai SMB di port TCP 445. Kalau gagal, ping dulu PC tujuannya, lalu periksa firewall dan izinnya."},
+          "example": {"en": "Give a shared printer a fixed address, so PCs can still find it tomorrow.", "id": "Beri printer bersama alamat tetap, supaya besok PC masih bisa menemukannya."}
+        }
+      ],
+      "stages": [{"engine": "DD", "config": "dd_iptypes"}, {"engine": "CA", "config": "ca_workstation"}],
+      "quizPool": "q_L20",
       "quizCount": 5
     }
   ],
   "configs": {
     "sq_osi": {
       "domain": "NETF",
-      "prompt": {
-        "en": "Build the OSI model, from layer 7 at the top to layer 1 at the bottom.",
-        "id": "Susun model OSI, dari lapisan 7 di atas sampai lapisan 1 di bawah."
-      },
+      "prompt": {"en": "Build the OSI model, from layer 7 at the top to layer 1 at the bottom.", "id": "Susun model OSI, dari lapisan 7 di atas sampai lapisan 1 di bawah."},
       "countDown": true,
       "first": {"en": "Closest to the user", "id": "Paling dekat dengan pengguna"},
       "last": {"en": "Closest to the cable", "id": "Paling dekat dengan kabel"},
@@ -98,10 +148,7 @@
     },
     "dd_osi": {
       "domain": "NETF",
-      "prompt": {
-        "en": "Which layer does each one belong to?",
-        "id": "Masing-masing termasuk lapisan yang mana?"
-      },
+      "prompt": {"en": "Which layer does each one belong to?", "id": "Masing-masing termasuk lapisan yang mana?"},
       "targets": [
         {"id": "l7", "text": {"en": "7 Application", "id": "7 Application"}},
         {"id": "l4", "text": {"en": "4 Transport", "id": "4 Transport"}},
@@ -123,6 +170,76 @@
       "hints": [
         {"en": "Segments are layer 4, packets layer 3, frames layer 2, and bits layer 1.", "id": "Segment di lapisan 4, packet di lapisan 3, frame di lapisan 2, dan bit di lapisan 1."},
         {"en": "Ask what a device reads: a switch reads MAC addresses, a router reads IP addresses, a hub reads nothing.", "id": "Tanyakan apa yang dibaca perangkatnya: switch membaca alamat MAC, router membaca alamat IP, hub tidak membaca apa pun."}
+      ]
+    },
+    "sq_crimp": {
+      "domain": "MEDIA",
+      "prompt": {"en": "Put the crimping steps in order.", "id": "Urutkan langkah crimping."},
+      "first": {"en": "First step", "id": "Langkah pertama"},
+      "last": {"en": "Last step", "id": "Langkah terakhir"},
+      "items": [
+        {"id": "strip", "text": {"en": "Strip about 3 cm of the jacket", "id": "Kupas jaket sekitar 3 cm"}, "explain": {"en": "Strip first: you can’t reach the wires while the jacket covers them.", "id": "Kupas dulu: kabel kecilnya tidak bisa dijangkau selama masih tertutup jaket."}},
+        {"id": "straighten", "text": {"en": "Untwist and straighten the wires", "id": "Buka pilinan dan luruskan kabel"}, "explain": {"en": "Straighten second: twisted wires can’t lie side by side.", "id": "Luruskan di langkah kedua: kabel yang masih terpilin tidak bisa dijajarkan."}},
+        {"id": "order", "text": {"en": "Line the wires up by color", "id": "Jajarkan kabel sesuai warna"}, "explain": {"en": "Color order comes third, while the wires are still long enough to handle.", "id": "Urutan warna di langkah ketiga, selagi kabelnya masih cukup panjang untuk dipegang."}},
+        {"id": "trim", "text": {"en": "Cut the ends straight, about 13 mm long", "id": "Potong rata ujungnya, sisakan sekitar 13 mm"}, "explain": {"en": "Trim fourth: after lining up, so that all 8 tips end at the same point.", "id": "Potong di langkah keempat: setelah dijajarkan, supaya kedelapan ujungnya sama rata."}},
+        {"id": "insert", "text": {"en": "Push the wires to the front of the plug", "id": "Dorong kabel sampai ujung depan konektor"}, "explain": {"en": "Insert fifth: the plug must be full before you squeeze it.", "id": "Masukkan di langkah kelima: konektor harus terisi penuh sebelum ditekan."}},
+        {"id": "crimp", "text": {"en": "Squeeze with the crimping tool", "id": "Tekan dengan tang crimping"}, "explain": {"en": "Crimp sixth: this drives the contacts into the wires, and it can’t be undone.", "id": "Crimping di langkah keenam: kontak menembus kabel, dan ini tidak bisa dibatalkan."}},
+        {"id": "test", "text": {"en": "Check with a cable tester", "id": "Periksa dengan cable tester"}, "explain": {"en": "Test last: only a finished cable can be tested.", "id": "Uji paling akhir: hanya kabel yang sudah jadi yang bisa diuji."}}
+      ],
+      "hints": [
+        {"en": "Trim the wires only after they are in color order.", "id": "Potong rata hanya setelah kabel urut warnanya."},
+        {"en": "The tool that can’t be undone comes second to last.", "id": "Langkah yang tidak bisa dibatalkan ada di urutan kedua dari akhir."}
+      ]
+    },
+    "cr_568b": {
+      "domain": "MEDIA",
+      "standard": "T568B",
+      "prompt": {"en": "Wire this plug as T568B.", "id": "Pasang konektor T568B."},
+      "hints": [
+        {"en": "T568B starts with the orange pair and ends with the brown pair. The striped wire always comes first.", "id": "T568B dimulai dari pasangan oranye dan diakhiri pasangan cokelat. Kabel bergaris selalu lebih dulu."},
+        {"en": "White-green is on pin 3 and green on pin 6. The blue pair sits between them, solid blue first.", "id": "Putih-hijau di pin 3 dan hijau di pin 6. Pasangan biru ada di antaranya, biru polos lebih dulu."}
+      ]
+    },
+    "cr_568a": {
+      "domain": "MEDIA",
+      "standard": "T568A",
+      "prompt": {"en": "Now wire a plug as T568A.", "id": "Sekarang konektor T568A."},
+      "hints": [
+        {"en": "Take T568B and swap the green pair with the orange pair.", "id": "Ambil T568B, lalu tukar pasangan hijau dengan pasangan oranye."},
+        {"en": "Pins 4, 5, 7, and 8 are the same in both orders.", "id": "Pin 4, 5, 7, dan 8 sama di kedua urutan."}
+      ]
+    },
+    "dd_iptypes": {
+      "domain": "ADDR",
+      "prompt": {"en": "What type of address is it?", "id": "Termasuk jenis alamat apa ini?"},
+      "targets": [
+        {"id": "priv", "text": {"en": "Private", "id": "Privat"}},
+        {"id": "pub", "text": {"en": "Public", "id": "Publik"}},
+        {"id": "loop", "text": {"en": "Loopback", "id": "Loopback"}},
+        {"id": "link", "text": {"en": "Link-local (APIPA)", "id": "Link-local (APIPA)"}}
+      ],
+      "items": [
+        {"id": "i1", "target": "priv", "text": "10.24.8.3", "explain": {"en": "10.0.0.0/8 is private: every address that starts with 10.", "id": "10.0.0.0/8 adalah privat: semua alamat yang diawali 10."}},
+        {"id": "i2", "target": "priv", "text": "172.20.1.9", "explain": {"en": "20 is between 16 and 31, so it is inside 172.16.0.0/12.", "id": "20 ada di antara 16 dan 31, jadi termasuk 172.16.0.0/12."}},
+        {"id": "i3", "target": "priv", "text": "192.168.100.1", "explain": {"en": "Everything that starts with 192.168 is private.", "id": "Semua yang diawali 192.168 adalah privat."}},
+        {"id": "i4", "target": "pub", "text": "8.8.8.8", "explain": {"en": "It is outside every private and reserved range, so it is public.", "id": "Alamat ini di luar semua rentang privat dan khusus, jadi publik."}},
+        {"id": "i5", "target": "pub", "text": "172.32.0.5", "explain": {"en": "The private range stops at 172.31, so 172.32 is public.", "id": "Rentang privat berhenti di 172.31, jadi 172.32 adalah publik."}},
+        {"id": "i6", "target": "pub", "text": "192.169.4.2", "explain": {"en": "Only 192.168 is private, so 192.169 is public.", "id": "Hanya 192.168 yang privat, jadi 192.169 adalah publik."}},
+        {"id": "i7", "target": "loop", "text": "127.0.0.1", "explain": {"en": "127.0.0.0/8 always points back to the device itself.", "id": "127.0.0.0/8 selalu menunjuk ke perangkat itu sendiri."}},
+        {"id": "i8", "target": "link", "text": "169.254.17.80", "explain": {"en": "169.254.0.0/16 is what a PC gives itself when DHCP doesn’t answer.", "id": "169.254.0.0/16 dipakai PC untuk dirinya sendiri saat DHCP tidak menjawab."}}
+      ],
+      "hints": [
+        {"en": "Private: 10, then 172.16 to 172.31, then 192.168. Check the second octet carefully.", "id": "Privat: 10, lalu 172.16 sampai 172.31, lalu 192.168. Periksa oktet kedua dengan teliti."},
+        {"en": "127 is the device itself. 169.254 means DHCP gave no answer.", "id": "127 adalah perangkat itu sendiri. 169.254 berarti DHCP tidak menjawab."}
+      ]
+    },
+    "ca_workstation": {
+      "domain": "ADDR",
+      "prompt": {"en": "Set up the PC.", "id": "Atur PC-nya."},
+      "rounds": [
+        {"generator": "workstation", "params": {"prefix": [24]}},
+        {"generator": "workstation", "params": {"prefix": [16]}},
+        {"generator": "workstation", "params": {"prefix": [8, 16, 24]}}
       ]
     }
   },
@@ -146,7 +263,11 @@
           "3": {"en": "Layer 4 uses port numbers to reach an application on the host.", "id": "Lapisan 4 memakai nomor port untuk mencapai aplikasi di host."}
         },
         "hint": {"en": "Which layer do IP addresses belong to?", "id": "Alamat IP ada di lapisan mana?"},
-        "domain": "NETF", "objectives": ["NetPlus-1.1", "NetPlus-1.2"], "difficulty": 1, "bloom": "C2", "tags": ["devices", "osi"]
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.1", "NetPlus-1.2"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["devices", "osi"]
       },
       {
         "id": "q_L15_002",
@@ -156,7 +277,11 @@
         "display": {"en": "Frame", "id": "Frame"},
         "explain": {"en": "Layer 2 wraps each packet in a frame, with MAC addresses in the header and an error check in the trailer.", "id": "Lapisan 2 membungkus setiap packet menjadi frame, dengan alamat MAC di header dan pemeriksa kesalahan di trailer."},
         "hint": {"en": "A switch forwards these.", "id": "Inilah yang diteruskan oleh switch."},
-        "domain": "NETF", "objectives": ["NetPlus-1.1"], "difficulty": 1, "bloom": "C1", "tags": ["pdu"]
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.1"],
+        "difficulty": 1,
+        "bloom": "C1",
+        "tags": ["pdu"]
       },
       {
         "id": "q_L15_003",
@@ -176,7 +301,11 @@
           "3": {"en": "The packet goes inside the frame, so the packet is made first.", "id": "Packet dimasukkan ke dalam frame, jadi packet dibuat lebih dulu."}
         },
         "hint": {"en": "The sender works from layer 7 down to layer 1.", "id": "Pengirim bekerja dari lapisan 7 turun ke lapisan 1."},
-        "domain": "NETF", "objectives": ["NetPlus-1.1"], "difficulty": 2, "bloom": "C2", "tags": ["encapsulation", "pdu"]
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.1"],
+        "difficulty": 2,
+        "bloom": "C2",
+        "tags": ["encapsulation", "pdu"]
       },
       {
         "id": "q_L15_004",
@@ -196,7 +325,11 @@
           "3": {"en": "Layers 1 and 2 match the TCP/IP Link layer.", "id": "Lapisan 1 dan 2 setara dengan lapisan Link pada TCP/IP."}
         },
         "hint": {"en": "TCP/IP keeps Transport separate and merges everything above it.", "id": "TCP/IP memisahkan Transport dan menggabungkan semua yang di atasnya."},
-        "domain": "NETF", "objectives": ["NetPlus-1.1"], "difficulty": 1, "bloom": "C2", "tags": ["tcpip", "osi"]
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.1"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["tcpip", "osi"]
       },
       {
         "id": "q_L15_005",
@@ -210,7 +343,11 @@
           "3": {"en": "HTTP is layer 7: it is the language of the web.", "id": "HTTP ada di lapisan 7: bahasa yang dipakai web."}
         },
         "hint": {"en": "Look for the two that use port numbers in their own header.", "id": "Cari dua protokol yang punya nomor port di header-nya sendiri."},
-        "domain": "NETF", "objectives": ["NetPlus-1.1", "NetPlus-1.4"], "difficulty": 1, "bloom": "C1", "tags": ["protocols"]
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.1", "NetPlus-1.4"],
+        "difficulty": 1,
+        "bloom": "C1",
+        "tags": ["protocols"]
       },
       {
         "id": "q_L15_006",
@@ -219,7 +356,11 @@
         "answer": false,
         "explain": {"en": "A layer 2 switch looks up the destination MAC address in its MAC address table. Reading IP addresses is the job of a router or a layer 3 switch.", "id": "Switch lapisan 2 mencari alamat MAC tujuan di tabel alamat MAC miliknya. Membaca alamat IP adalah tugas router atau switch lapisan 3."},
         "hint": {"en": "Which address belongs to layer 2?", "id": "Alamat apa yang ada di lapisan 2?"},
-        "domain": "NETF", "objectives": ["NetPlus-1.1", "NetPlus-1.2"], "difficulty": 1, "bloom": "C2", "tags": ["devices"]
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.1", "NetPlus-1.2"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["devices"]
       },
       {
         "id": "q_L15_007",
@@ -234,7 +375,11 @@
           "3": {"en": "Data Link (layer 2) delivers frames on the local link.", "id": "Data Link (lapisan 2) mengantar frame di link lokal."}
         },
         "hint": {"en": "It decides how data is “presented” to the application.", "id": "Lapisan ini menentukan bagaimana data “disajikan” ke aplikasi."},
-        "domain": "NETF", "objectives": ["NetPlus-1.1"], "difficulty": 1, "bloom": "C1", "tags": ["osi"]
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.1"],
+        "difficulty": 1,
+        "bloom": "C1",
+        "tags": ["osi"]
       },
       {
         "id": "q_L15_008",
@@ -249,7 +394,11 @@
           "3": {"en": "The app is the last to be affected here, not the cause.", "id": "Aplikasi hanya terkena akibatnya, bukan penyebabnya."}
         },
         "hint": {"en": "The link light shows whether a signal arrives.", "id": "Lampu link menunjukkan apakah ada sinyal yang masuk."},
-        "domain": "NETF", "objectives": ["NetPlus-1.1"], "difficulty": 2, "bloom": "C3", "tags": ["troubleshooting", "osi"]
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.1"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["troubleshooting", "osi"]
       },
       {
         "id": "q_L15_009",
@@ -269,7 +418,11 @@
           "3": {"en": "Both services can use the same cable.", "id": "Kedua layanan bisa memakai kabel yang sama."}
         },
         "hint": {"en": "Think of the IP address as the building. What is the door?", "id": "Anggap alamat IP itu gedungnya. Lalu apa pintunya?"},
-        "domain": "NETF", "objectives": ["NetPlus-1.1", "NetPlus-1.4"], "difficulty": 2, "bloom": "C2", "tags": ["ports"]
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.1", "NetPlus-1.4"],
+        "difficulty": 2,
+        "bloom": "C2",
+        "tags": ["ports"]
       },
       {
         "id": "q_L15_010",
@@ -289,7 +442,485 @@
           "3": {"en": "A bridge works at layer 2 and filters by MAC address.", "id": "Bridge bekerja di lapisan 2 dan menyaring berdasarkan alamat MAC."}
         },
         "hint": {"en": "It reads no addresses at all.", "id": "Perangkat ini sama sekali tidak membaca alamat."},
-        "domain": "NETF", "objectives": ["NetPlus-1.1", "NetPlus-1.2"], "difficulty": 1, "bloom": "C1", "tags": ["devices"]
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.1", "NetPlus-1.2"],
+        "difficulty": 1,
+        "bloom": "C1",
+        "tags": ["devices"]
+      }
+    ],
+    "q_L18": [
+      {
+        "id": "q_L18_001",
+        "type": "mcq",
+        "text": {"en": "Which wire goes on pin 1 in T568B?", "id": "Kabel apa yang dipasang di pin 1 pada T568B?"},
+        "options": [
+          {"en": "White-orange", "id": "Putih-oranye"},
+          {"en": "White-green", "id": "Putih-hijau"},
+          {"en": "Orange", "id": "Oranye"},
+          {"en": "Brown", "id": "Cokelat"}
+        ],
+        "answer": [0],
+        "explain": {"en": "T568B begins with the orange pair: white-orange on pin 1, orange on pin 2.", "id": "T568B dimulai dari pasangan oranye: putih-oranye di pin 1, oranye di pin 2."},
+        "optionExplain": {
+          "1": {"en": "White-green is pin 1 in T568A.", "id": "Putih-hijau ada di pin 1 pada T568A."},
+          "2": {"en": "Orange is pin 2. The striped wire of the pair comes first.", "id": "Oranye ada di pin 2. Kabel bergaris dari pasangannya lebih dulu."},
+          "3": {"en": "Brown is pin 8 in both orders.", "id": "Cokelat ada di pin 8 pada kedua urutan."}
+        },
+        "hint": {"en": "T568B starts with the orange pair, striped wire first.", "id": "T568B dimulai dari pasangan oranye, kabel bergaris lebih dulu."},
+        "domain": "MEDIA",
+        "objectives": ["NetPlus-1.5"],
+        "difficulty": 1,
+        "bloom": "C1",
+        "tags": ["tia-568"]
+      },
+      {
+        "id": "q_L18_002",
+        "type": "mcq",
+        "text": {"en": "What is the only difference between T568A and T568B?", "id": "Apa satu-satunya perbedaan T568A dan T568B?"},
+        "options": [
+          {"en": "The orange and green pairs swap places", "id": "Pasangan oranye dan hijau bertukar tempat"},
+          {"en": "The blue and brown pairs swap places", "id": "Pasangan biru dan cokelat bertukar tempat"},
+          {"en": "T568A uses only 4 wires", "id": "T568A hanya memakai 4 kabel"},
+          {"en": "T568A needs a different plug", "id": "T568A butuh konektor berbeda"}
+        ],
+        "answer": [0],
+        "explain": {"en": "Pins 1, 2, 3, and 6 change color. Pins 4, 5, 7, and 8 don’t.", "id": "Pin 1, 2, 3, dan 6 berganti warna. Pin 4, 5, 7, dan 8 tidak."},
+        "optionExplain": {
+          "1": {"en": "Blue and brown sit on the same pins in both.", "id": "Biru dan cokelat ada di pin yang sama pada keduanya."},
+          "2": {"en": "Both use all 8 wires.", "id": "Keduanya memakai semua 8 kabel."},
+          "3": {"en": "Both use the same 8-pin plug.", "id": "Keduanya memakai konektor 8 pin yang sama."}
+        },
+        "hint": {"en": "Compare pins 1 and 2 in both orders.", "id": "Bandingkan pin 1 dan 2 di kedua urutan."},
+        "domain": "MEDIA",
+        "objectives": ["NetPlus-1.5"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["tia-568"]
+      },
+      {
+        "id": "q_L18_003",
+        "type": "mcq",
+        "text": {"en": "A cable has T568A on one end and T568B on the other. What is it?", "id": "Sebuah kabel memakai T568A di satu ujung dan T568B di ujung lain. Kabel apa itu?"},
+        "options": [
+          {"en": "A crossover cable", "id": "Kabel crossover"},
+          {"en": "A straight-through cable", "id": "Kabel straight-through"},
+          {"en": "A console (rollover) cable", "id": "Kabel console (rollover)"},
+          {"en": "A broken cable", "id": "Kabel rusak"}
+        ],
+        "answer": [0],
+        "explain": {"en": "Swapping orange and green joins the transmit pins of one side to the receive pins of the other.", "id": "Menukar oranye dan hijau menghubungkan pin kirim di satu sisi dengan pin terima di sisi lain."},
+        "optionExplain": {
+          "1": {"en": "Straight-through needs the same order on both ends.", "id": "Straight-through butuh urutan yang sama di kedua ujung."},
+          "2": {"en": "A rollover reverses all 8 pins, so pin 1 goes to pin 8.", "id": "Rollover membalik kedelapan pin, jadi pin 1 terhubung ke pin 8."},
+          "3": {"en": "It is wired on purpose, and all 8 wires connect.", "id": "Susunannya memang disengaja, dan kedelapan kabel tersambung."}
+        },
+        "hint": {"en": "Which two pairs trade places along the cable?", "id": "Dua pasangan mana yang bertukar tempat di sepanjang kabel?"},
+        "domain": "MEDIA",
+        "objectives": ["NetPlus-1.5"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["crossover"]
+      },
+      {
+        "id": "q_L18_004",
+        "type": "tf",
+        "text": {"en": "T568B cables carry data faster than T568A cables.", "id": "Kabel T568B mengirim data lebih cepat daripada kabel T568A."},
+        "answer": false,
+        "explain": {"en": "Both perform the same. What matters is using one order throughout the building, so nobody mixes them by accident.", "id": "Kinerjanya sama. Yang penting adalah memakai satu urutan di seluruh gedung, supaya tidak ada yang tercampur."},
+        "hint": {"en": "The two orders only change colors, not the copper.", "id": "Kedua urutan hanya berbeda warna, bukan tembaganya."},
+        "domain": "MEDIA",
+        "objectives": ["NetPlus-1.5"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["tia-568"]
+      },
+      {
+        "id": "q_L18_005",
+        "type": "mcq",
+        "text": {"en": "On the tester, lights 1 to 8 come on except light 3. What is the most likely cause?", "id": "Di tester, lampu 1 sampai 8 menyala kecuali lampu 3. Apa penyebab yang paling mungkin?"},
+        "options": [
+          {"en": "Wire 3 is broken or doesn’t touch its contact", "id": "Kabel 3 putus atau tidak menyentuh kontaknya"},
+          {"en": "Wires 3 and 6 are swapped", "id": "Kabel 3 dan 6 tertukar"},
+          {"en": "It is a crossover cable", "id": "Itu kabel crossover"},
+          {"en": "The cable is Cat 5e and not Cat 6", "id": "Kabelnya Cat 5e, bukan Cat 6"}
+        ],
+        "answer": [0],
+        "explain": {"en": "A dark light is an “open”: no signal gets through on that wire. Check both plugs, then crimp the bad end again.", "id": "Lampu mati berarti “open”: tidak ada sinyal yang lewat di kabel itu. Periksa kedua konektor, lalu crimping ulang ujung yang rusak."},
+        "optionExplain": {
+          "1": {"en": "Swapped wires still light, but on the wrong number.", "id": "Kabel yang tertukar tetap menyala, tetapi di nomor yang salah."},
+          "2": {"en": "All 8 lights work on a crossover, in a different order.", "id": "Pada crossover kedelapan lampu menyala, hanya urutannya berbeda."},
+          "3": {"en": "The category doesn’t change which wires connect.", "id": "Kategori kabel tidak memengaruhi kabel mana yang tersambung."}
+        },
+        "hint": {"en": "No light means no signal at all on that wire.", "id": "Tidak menyala berarti sama sekali tidak ada sinyal di kabel itu."},
+        "domain": "MEDIA",
+        "objectives": ["NetPlus-5.2", "NetPlus-5.5"],
+        "difficulty": 2,
+        "bloom": "C4",
+        "tags": ["tester", "troubleshooting"]
+      },
+      {
+        "id": "q_L18_006",
+        "type": "mcq",
+        "text": {"en": "Why do you untwist as little of each pair as possible?", "id": "Mengapa pilinan setiap pasangan dibuka sesedikit mungkin?"},
+        "options": [
+          {"en": "The twists cancel interference between pairs", "id": "Pilinan meniadakan gangguan antarpasangan"},
+          {"en": "Untwisted wires carry no signal", "id": "Kabel yang tidak dipilin tidak bisa membawa sinyal"},
+          {"en": "The twists make the cable waterproof", "id": "Pilinan membuat kabel tahan air"},
+          {"en": "It saves copper", "id": "Supaya hemat tembaga"}
+        ],
+        "answer": [0],
+        "explain": {"en": "Crosstalk is a signal leaking from one pair into another. Twists keep it low, so stay within about 13 mm at the plug.", "id": "Crosstalk adalah sinyal yang bocor dari satu pasangan ke pasangan lain. Pilinan menjaganya tetap rendah, jadi batasi sekitar 13 mm di dekat konektor."},
+        "optionExplain": {
+          "1": {"en": "They still carry a signal, just with more noise.", "id": "Sinyalnya tetap lewat, hanya gangguannya lebih besar."},
+          "2": {"en": "Protection from water is the job of the jacket.", "id": "Perlindungan dari air adalah tugas jaket kabel."},
+          "3": {"en": "Twisted wires use slightly more copper, not less.", "id": "Kabel yang dipilin justru memakai sedikit lebih banyak tembaga."}
+        },
+        "hint": {"en": "The cable is called “twisted pair” for a reason.", "id": "Kabel ini disebut “twisted pair” bukan tanpa alasan."},
+        "domain": "MEDIA",
+        "objectives": ["NetPlus-1.5", "NetPlus-5.2"],
+        "difficulty": 2,
+        "bloom": "C2",
+        "tags": ["crosstalk"]
+      },
+      {
+        "id": "q_L18_007",
+        "type": "multi",
+        "text": {"en": "Which pins does Fast Ethernet (100BASE-TX) use?", "id": "Pin mana yang dipakai Fast Ethernet (100BASE-TX)?"},
+        "options": [
+          {"en": "1 and 2", "id": "1 dan 2"},
+          {"en": "3 and 6", "id": "3 dan 6"},
+          {"en": "4 and 5", "id": "4 dan 5"},
+          {"en": "7 and 8", "id": "7 dan 8"}
+        ],
+        "answer": [0, 1],
+        "explain": {"en": "One pair sends and one receives, on pins 1-2 and 3-6. Gigabit Ethernet needs all four pairs.", "id": "Satu pasangan mengirim dan satu menerima, di pin 1-2 dan 3-6. Gigabit Ethernet butuh keempat pasangan."},
+        "optionExplain": {
+          "2": {"en": "100BASE-TX sends no data on 4 and 5. Gigabit does.", "id": "100BASE-TX tidak mengirim data lewat 4 dan 5. Gigabit memakainya."},
+          "3": {"en": "100BASE-TX sends no data on 7 and 8. Gigabit does.", "id": "100BASE-TX tidak mengirim data lewat 7 dan 8. Gigabit memakainya."}
+        },
+        "hint": {"en": "They are the same pins that differ between T568A and T568B.", "id": "Pin-pin ini sama dengan yang berbeda antara T568A dan T568B."},
+        "domain": "MEDIA",
+        "objectives": ["NetPlus-1.5"],
+        "difficulty": 3,
+        "bloom": "C2",
+        "tags": ["pins"]
+      },
+      {
+        "id": "q_L18_008",
+        "type": "short",
+        "text": {"en": "What is the common name of the 8-pin plug on an Ethernet cable?", "id": "Apa nama umum konektor 8 pin di kabel Ethernet?"},
+        "answer": ["rj45", "rj-45", "8p8c", "rj 45 connector", "konektor rj45"],
+        "display": "RJ45",
+        "explain": {"en": "Everyone calls it RJ45. The technical name is 8P8C: 8 positions, 8 contacts.", "id": "Semua orang menyebutnya RJ45. Nama teknisnya 8P8C: 8 posisi, 8 kontak."},
+        "hint": {"en": "Two letters and two digits. The phone version is RJ11.", "id": "Dua huruf dan dua angka. Versi teleponnya RJ11."},
+        "domain": "MEDIA",
+        "objectives": ["NetPlus-1.5"],
+        "difficulty": 1,
+        "bloom": "C1",
+        "tags": ["connector"]
+      },
+      {
+        "id": "q_L18_009",
+        "type": "mcq",
+        "text": {"en": "Why must the cable jacket reach inside the plug?", "id": "Mengapa jaket kabel harus ikut masuk ke dalam konektor?"},
+        "options": [
+          {"en": "So a tug pulls on the jacket, not on the thin wires", "id": "Supaya tarikan ditahan jaket, bukan kabel kecilnya"},
+          {"en": "So the wires stay cool", "id": "Supaya kabelnya tetap dingin"},
+          {"en": "So the signal travels faster", "id": "Supaya sinyal lebih cepat"},
+          {"en": "So the plug fits the port", "id": "Supaya konektor pas dengan port"}
+        ],
+        "answer": [0],
+        "explain": {"en": "The plug has a clamp for the jacket, called strain relief. Without it, the wires work loose over time.", "id": "Konektor punya penjepit untuk jaket, yang disebut strain relief. Tanpa itu, kabel kecilnya lama-lama lepas."},
+        "optionExplain": {
+          "1": {"en": "Data cables barely get warm, and the jacket doesn’t cool them.", "id": "Kabel data hampir tidak panas, dan jaket tidak mendinginkannya."},
+          "2": {"en": "The jacket has no effect on speed.", "id": "Jaket tidak memengaruhi kecepatan."},
+          "3": {"en": "The shape of the plug decides that.", "id": "Itu ditentukan bentuk konektornya."}
+        },
+        "hint": {"en": "What happens when somebody trips over the cable?", "id": "Apa yang terjadi kalau ada orang tersandung kabelnya?"},
+        "domain": "MEDIA",
+        "objectives": ["NetPlus-5.2"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["crimping"]
+      },
+      {
+        "id": "q_L18_010",
+        "type": "mcq",
+        "text": {"en": "The tester shows 1→3, 2→6, 3→1, 6→2, and the rest straight. What do you have?", "id": "Tester menunjukkan 1→3, 2→6, 3→1, 6→2, dan sisanya lurus. Kabel apa ini?"},
+        "options": [
+          {"en": "A working crossover cable", "id": "Kabel crossover yang berfungsi"},
+          {"en": "A working straight-through cable", "id": "Kabel straight-through yang berfungsi"},
+          {"en": "A cable with two broken wires", "id": "Kabel dengan dua kabel putus"},
+          {"en": "A rollover cable", "id": "Kabel rollover"}
+        ],
+        "answer": [0],
+        "explain": {"en": "Pair 1-2 trades places with pair 3-6. That is T568A on one end and T568B on the other.", "id": "Pasangan 1-2 bertukar dengan pasangan 3-6. Itu berarti T568A di satu ujung dan T568B di ujung lain."},
+        "optionExplain": {
+          "1": {"en": "Straight-through shows 1→1, 2→2, up to 8→8.", "id": "Straight-through menunjukkan 1→1, 2→2, sampai 8→8."},
+          "2": {"en": "Broken wires don’t light at all.", "id": "Kabel yang putus tidak menyala sama sekali."},
+          "3": {"en": "A rollover shows 1→8, 2→7, and so on.", "id": "Rollover menunjukkan 1→8, 2→7, dan seterusnya."}
+        },
+        "hint": {"en": "Every wire arrives, but two pairs trade places.", "id": "Semua kabel sampai, tetapi dua pasangan bertukar tempat."},
+        "domain": "MEDIA",
+        "objectives": ["NetPlus-5.2", "NetPlus-5.5"],
+        "difficulty": 3,
+        "bloom": "C4",
+        "tags": ["tester", "crossover"]
+      },
+      {
+        "id": "q_L18_011",
+        "type": "mcq",
+        "text": {"en": "You join two modern switches with a straight-through cable, and it works. Why?", "id": "Kamu menghubungkan dua switch modern dengan kabel straight-through, dan berhasil. Mengapa?"},
+        "options": [
+          {"en": "Auto MDI-X swaps the pairs inside the port", "id": "Auto MDI-X menukar pasangannya di dalam port"},
+          {"en": "Switches never need a cable type", "id": "Switch tidak pernah peduli jenis kabel"},
+          {"en": "Straight-through and crossover are the same", "id": "Straight-through dan crossover itu sama"},
+          {"en": "The switches talk over Wi-Fi", "id": "Kedua switch berkomunikasi lewat Wi-Fi"}
+        ],
+        "answer": [0],
+        "explain": {"en": "Auto MDI-X detects which pair sends and which receives, then adjusts. That is why crossover cables are rare today.", "id": "Auto MDI-X mendeteksi pasangan mana yang mengirim dan menerima, lalu menyesuaikan. Itulah sebabnya kabel crossover jarang dipakai sekarang."},
+        "optionExplain": {
+          "1": {"en": "Older switches without Auto MDI-X did need a crossover here.", "id": "Switch lama tanpa Auto MDI-X memang butuh crossover di sini."},
+          "2": {"en": "They are wired differently: a crossover swaps two pairs.", "id": "Susunannya berbeda: crossover menukar dua pasangan."},
+          "3": {"en": "The link light on the port shows that the cable is in use.", "id": "Lampu link di port menunjukkan bahwa kabelnya dipakai."}
+        },
+        "hint": {"en": "Modern ports can adapt to the cable.", "id": "Port modern bisa menyesuaikan diri dengan kabelnya."},
+        "domain": "MEDIA",
+        "objectives": ["NetPlus-1.5"],
+        "difficulty": 2,
+        "bloom": "C2",
+        "tags": ["auto-mdix"]
+      }
+    ],
+    "q_L20": [
+      {
+        "id": "q_L20_001",
+        "type": "generated",
+        "generator": "class",
+        "params": {},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["classes", "private"]
+      },
+      {
+        "id": "q_L20_002",
+        "type": "mcq",
+        "text": {"en": "A PC shows the address 169.254.12.7. What happened?", "id": "Sebuah PC menampilkan alamat 169.254.12.7. Apa yang terjadi?"},
+        "options": [
+          {"en": "It got no answer from a DHCP server", "id": "PC tidak mendapat jawaban dari server DHCP"},
+          {"en": "It has a public address", "id": "PC mendapat alamat publik"},
+          {"en": "The default gateway is wrong", "id": "Default gateway-nya salah"},
+          {"en": "DNS is down", "id": "DNS mati"}
+        ],
+        "answer": [0],
+        "explain": {"en": "The PC gave itself a link-local address (APIPA). Check the cable, the switch port, and the DHCP server.", "id": "PC memberi dirinya sendiri alamat link-local (APIPA). Periksa kabel, port switch, dan server DHCP."},
+        "optionExplain": {
+          "1": {"en": "169.254.0.0/16 only works on the local link and is never public.", "id": "169.254.0.0/16 hanya berlaku di link lokal dan tidak pernah publik."},
+          "2": {"en": "A wrong gateway doesn’t change the PC’s own address.", "id": "Gateway yang salah tidak mengubah alamat PC itu sendiri."},
+          "3": {"en": "DNS translates names. It doesn’t hand out addresses.", "id": "DNS menerjemahkan nama, bukan membagikan alamat."}
+        },
+        "hint": {"en": "Which service normally hands out addresses?", "id": "Layanan apa yang biasanya membagikan alamat?"},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 2,
+        "bloom": "C4",
+        "tags": ["apipa", "troubleshooting"]
+      },
+      {
+        "id": "q_L20_003",
+        "type": "mcq",
+        "text": {"en": "A PC can reach every device in the office but nothing on the internet, not even by IP address. Which setting do you check first?", "id": "PC bisa menjangkau semua perangkat di kantor tetapi tidak bisa ke internet, bahkan lewat alamat IP. Pengaturan apa yang kamu periksa dulu?"},
+        "options": [
+          {"en": "Default gateway", "id": "Default gateway"},
+          {"en": "DNS server", "id": "Server DNS"},
+          {"en": "Computer name", "id": "Nama komputer"},
+          {"en": "MAC address", "id": "Alamat MAC"}
+        ],
+        "answer": [0],
+        "explain": {"en": "The gateway is the way out of the local network. If it is missing or wrong, only local devices respond.", "id": "Gateway adalah jalan keluar dari jaringan lokal. Kalau kosong atau salah, hanya perangkat lokal yang menjawab."},
+        "optionExplain": {
+          "1": {"en": "DNS only matters for names, and here plain IP addresses fail too.", "id": "DNS hanya berpengaruh pada nama, dan di sini alamat IP pun gagal."},
+          "2": {"en": "The name has no effect on routing.", "id": "Nama komputer tidak memengaruhi routing."},
+          "3": {"en": "The local network works, so the MAC address is fine.", "id": "Jaringan lokal berfungsi, jadi alamat MAC-nya baik-baik saja."}
+        },
+        "hint": {"en": "What does a PC use to leave its own network?", "id": "Apa yang dipakai PC untuk keluar dari jaringannya?"},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 2,
+        "bloom": "C4",
+        "tags": ["gateway", "troubleshooting"]
+      },
+      {
+        "id": "q_L20_004",
+        "type": "mcq",
+        "text": {"en": "What is the default subnet mask of a class C network?", "id": "Apa subnet mask bawaan network kelas C?"},
+        "options": ["255.255.255.0", "255.255.0.0", "255.0.0.0", "255.255.255.255"],
+        "answer": [0],
+        "explain": {"en": "Class C uses three octets for the network, so the mask is 255.255.255.0, or /24.", "id": "Kelas C memakai tiga oktet untuk network, jadi mask-nya 255.255.255.0 atau /24."},
+        "optionExplain": {
+          "1": {"en": "That is class B, /16.", "id": "Itu kelas B, /16."},
+          "2": {"en": "That is class A, /8.", "id": "Itu kelas A, /8."},
+          "3": {"en": "That is /32, a single host.", "id": "Itu /32, satu host saja."}
+        },
+        "hint": {"en": "Class A covers one octet, class B two.", "id": "Kelas A mencakup satu oktet, kelas B dua."},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C1",
+        "tags": ["classes", "mask"]
+      },
+      {
+        "id": "q_L20_005",
+        "type": "mcq",
+        "text": {"en": "What does a successful ping to 127.0.0.1 prove?", "id": "Apa yang dibuktikan oleh ping ke 127.0.0.1 yang berhasil?"},
+        "options": [
+          {"en": "TCP/IP works on this device", "id": "TCP/IP di perangkat ini berfungsi"},
+          {"en": "The cable is good", "id": "Kabelnya bagus"},
+          {"en": "The router is reachable", "id": "Router bisa dijangkau"},
+          {"en": "The internet works", "id": "Internet berfungsi"}
+        ],
+        "answer": [0],
+        "explain": {"en": "127.0.0.1 is the loopback address: the device talks to itself.", "id": "127.0.0.1 adalah alamat loopback: perangkat berbicara dengan dirinya sendiri."},
+        "optionExplain": {
+          "1": {"en": "The packet never leaves the device, so the cable isn’t tested.", "id": "Packet tidak pernah keluar dari perangkat, jadi kabelnya tidak ikut diuji."},
+          "2": {"en": "For that, ping the default gateway.", "id": "Untuk itu, ping default gateway-nya."},
+          "3": {"en": "For that, ping a public address.", "id": "Untuk itu, ping sebuah alamat publik."}
+        },
+        "hint": {"en": "Where does this packet travel to?", "id": "Ke mana packet ini pergi?"},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["loopback"]
+      },
+      {
+        "id": "q_L20_006",
+        "type": "tf",
+        "text": {"en": "Two different homes can both use 192.168.1.10 at the same time.", "id": "Dua rumah yang berbeda bisa sama-sama memakai 192.168.1.10 pada saat yang sama."},
+        "answer": true,
+        "explain": {"en": "Private addresses only need to be unique inside one network. On the internet, each home shows its router’s address.", "id": "Alamat privat hanya perlu unik di dalam satu jaringan. Di internet, setiap rumah terlihat dari alamat router-nya."},
+        "hint": {"en": "Do internet routers ever see that address?", "id": "Apakah router di internet pernah melihat alamat itu?"},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["private"]
+      },
+      {
+        "id": "q_L20_007",
+        "type": "multi",
+        "text": {"en": "Which of these addresses are private?", "id": "Alamat mana saja yang privat?"},
+        "options": ["10.200.1.1", "172.31.5.5", "172.33.1.1", "192.186.1.1"],
+        "answer": [0, 1],
+        "explain": {"en": "10.0.0.0/8 covers everything that starts with 10, and 172.16.0.0/12 runs up to 172.31.255.255.", "id": "10.0.0.0/8 mencakup semua yang diawali 10, dan 172.16.0.0/12 sampai 172.31.255.255."},
+        "optionExplain": {
+          "2": {"en": "The private range ends at 172.31.", "id": "Rentang privat berakhir di 172.31."},
+          "3": {"en": "Read it again: 192.186 is not 192.168.", "id": "Baca lagi: 192.186 bukan 192.168."}
+        },
+        "hint": {"en": "Two of them look private but sit just outside the range.", "id": "Dua di antaranya tampak privat, padahal di luar rentangnya."},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["private"]
+      },
+      {
+        "id": "q_L20_008",
+        "type": "short",
+        "text": {"en": "How many bits are in an IPv4 address? Type a number.", "id": "Berapa bit panjang alamat IPv4? Ketik angkanya."},
+        "answer": ["32", "32bit", "32bits", "thirty-two", "tigapuluhdua"],
+        "display": "32",
+        "explain": {"en": "Four octets of 8 bits each: 4 × 8 = 32.", "id": "Empat oktet, masing-masing 8 bit: 4 × 8 = 32."},
+        "hint": {"en": "Four octets, 8 bits each.", "id": "Empat oktet, masing-masing 8 bit."},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C1",
+        "tags": ["ipv4"]
+      },
+      {
+        "id": "q_L20_009",
+        "type": "mcq",
+        "text": {"en": "In 192.168.5.20 with mask 255.255.255.0, which part is the host?", "id": "Pada 192.168.5.20 dengan mask 255.255.255.0, bagian mana yang menunjukkan host?"},
+        "options": ["20", "5.20", "192.168.5", "192"],
+        "answer": [0],
+        "explain": {"en": "The mask has 255 on the first three octets, so those name the network. The last octet, 20, is the host.", "id": "Mask bernilai 255 di tiga oktet pertama, jadi bagian itu menunjukkan network. Oktet terakhir, 20, adalah host."},
+        "optionExplain": {
+          "1": {"en": "The third octet is covered by a 255, so 5 belongs to the network.", "id": "Oktet ketiga tertutup 255, jadi 5 termasuk network."},
+          "2": {"en": "That is the network part.", "id": "Itu bagian network."},
+          "3": {"en": "One octet can’t name the host here. The mask leaves the last one.", "id": "Itu termasuk network. Mask menyisakan oktet terakhir untuk host."}
+        },
+        "hint": {"en": "255 covers the network, 0 leaves room for hosts.", "id": "255 menutup network, 0 menyisakan tempat untuk host."},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["mask"]
+      },
+      {
+        "id": "q_L20_010",
+        "type": "mcq",
+        "text": {"en": "Two PCs keep dropping off the network by turns. Both are set to 192.168.1.50. What is wrong?", "id": "Dua PC bergantian terputus dari jaringan. Keduanya diatur ke 192.168.1.50. Apa masalahnya?"},
+        "options": [
+          {"en": "An IP address conflict", "id": "Konflik alamat IP"},
+          {"en": "The subnet mask is too long", "id": "Subnet mask-nya terlalu panjang"},
+          {"en": "The switch is too slow", "id": "Switch-nya terlalu lambat"},
+          {"en": "They need a public address", "id": "Keduanya butuh alamat publik"}
+        ],
+        "answer": [0],
+        "explain": {"en": "Every device in a network needs its own address. Give one PC a free address, or let DHCP hand them out.", "id": "Setiap perangkat di satu jaringan butuh alamat sendiri. Beri salah satu PC alamat lain yang kosong, atau biarkan DHCP yang membagikan."},
+        "optionExplain": {
+          "1": {"en": "Nothing here points to the mask. The addresses are identical.", "id": "Tidak ada tanda masalah mask. Alamatnya yang sama persis."},
+          "2": {"en": "A slow switch affects everyone, not two PCs by turns.", "id": "Switch lambat berdampak ke semua, bukan dua PC bergantian."},
+          "3": {"en": "Private addresses are right for a local network.", "id": "Alamat privat sudah tepat untuk jaringan lokal."}
+        },
+        "hint": {"en": "Compare the two addresses.", "id": "Bandingkan kedua alamatnya."},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C4",
+        "tags": ["conflict", "troubleshooting"]
+      },
+      {
+        "id": "q_L20_011",
+        "type": "mcq",
+        "text": {"en": "Windows file and printer sharing (SMB) needs which TCP port open?", "id": "Berbagi file dan printer di Windows (SMB) membutuhkan port TCP berapa?"},
+        "options": ["445", "80", "53", "22"],
+        "answer": [0],
+        "explain": {"en": "SMB uses TCP 445. Open it only inside the local network, never towards the internet.", "id": "SMB memakai TCP 445. Buka hanya di jaringan lokal, jangan pernah ke arah internet."},
+        "optionExplain": {
+          "1": {"en": "Port 80 is HTTP, for web pages.", "id": "Port 80 adalah HTTP, untuk halaman web."},
+          "2": {"en": "Port 53 is DNS.", "id": "Port 53 adalah DNS."},
+          "3": {"en": "Port 22 is SSH.", "id": "Port 22 adalah SSH."}
+        },
+        "hint": {"en": "It is not the web, DNS, or SSH.", "id": "Bukan web, DNS, atau SSH."},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.4"],
+        "difficulty": 2,
+        "bloom": "C1",
+        "tags": ["smb", "ports"]
+      },
+      {
+        "id": "q_L20_012",
+        "type": "mcq",
+        "text": {"en": "Which address can you give to a PC in 192.168.1.0/24?", "id": "Alamat mana yang bisa diberikan ke PC di 192.168.1.0/24?"},
+        "options": ["192.168.1.254", "192.168.1.0", "192.168.1.255", "192.168.2.1"],
+        "answer": [0],
+        "explain": {"en": "Hosts can use 192.168.1.1 to 192.168.1.254. The first and last addresses are reserved.", "id": "Host bisa memakai 192.168.1.1 sampai 192.168.1.254. Alamat pertama dan terakhir dicadangkan."},
+        "optionExplain": {
+          "1": {"en": "That is the network address itself.", "id": "Itu alamat network-nya sendiri."},
+          "2": {"en": "That is the broadcast address.", "id": "Itu alamat broadcast."},
+          "3": {"en": "That belongs to a different network, 192.168.2.0/24.", "id": "Itu milik network lain, 192.168.2.0/24."}
+        },
+        "hint": {"en": "The first and the last address of a network are reserved.", "id": "Alamat pertama dan terakhir di sebuah network dicadangkan."},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["hosts"]
       }
     ]
   }

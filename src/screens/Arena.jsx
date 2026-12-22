@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { getConfig, getEntry, getLevel, getPool } from '../content/registry.js'
+import { resolveQuestion } from '../generators/index.js'
 import { engines } from '../engines/index.js'
 import { shuffle } from '../engines/shared.jsx'
 import { useI18n } from '../i18n/index.jsx'
@@ -11,7 +12,7 @@ import { BackButton, Button, Dialog, Title, cx } from '../ui/index.jsx'
 export function buildSteps(level, skip = []) {
   const pool = getPool(level.quizPool)
   const fresh = pool.filter(q => !skip.includes(q.id))
-  const questions = shuffle(fresh.length >= level.quizCount ? fresh : pool).slice(0, level.quizCount)
+  const questions = shuffle(fresh.length >= level.quizCount ? fresh : pool).slice(0, level.quizCount).map(q => resolveQuestion(q))
   return [...level.stages.map(s => ({ engine: s.engine, config: getConfig(s.config) })), { engine: 'QZ', config: { questions }, quiz: true }]
 }
 

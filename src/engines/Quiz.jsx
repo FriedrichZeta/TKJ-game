@@ -61,7 +61,7 @@ export default function Quiz({ config, hintsLeft = 0, onComplete }) {
     : q.options && orders[index].map(i => ({ v: i, text: tr(q.options[i]), right: q.answer.includes(i) }))
 
   return (
-    <form onSubmit={submit}>
+    <form onSubmit={submit} data-kind={q.kind}>
       <p className="text-mute">{t('qz.count', { n: index + 1, total })}</p>
       <h2 id="qz-text" className="mt-1 text-xl font-bold leading-snug">{tr(q.text)}</h2>
       {q.type === 'multi' && <p className="mt-1 text-mute">{t('qz.multi')}</p>}

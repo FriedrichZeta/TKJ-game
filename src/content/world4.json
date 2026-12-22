@@ -1,0 +1,241 @@
+{
+  "levels": [
+    {
+      "id": "L27",
+      "world": 4,
+      "track": "intermediate",
+      "domains": ["ADDR"],
+      "objectives": ["NetPlus-1.7"],
+      "briefing": {"en": "One floor, one network, two hundred devices shouting at each other. We are going to cut it into tidy subnets. Do the sums a few times and you will see the answer before you finish reading the address.", "id": "Satu lantai, satu network, dua ratus perangkat saling berteriak. Kita akan membaginya menjadi subnet yang rapi. Hitung beberapa kali, dan nanti kamu sudah tahu jawabannya sebelum selesai membaca alamatnya."},
+      "mission": {"en": "Find the mask and size of four prefixes, then map out three complete subnets.", "id": "Cari mask dan ukuran empat prefix, lalu jabarkan tiga subnet lengkap."},
+      "cards": [
+        {
+          "svg": "borrow",
+          "title": {"en": "Borrow bits, get subnets", "id": "Pinjam bit, dapat subnet"},
+          "body": {"en": "Subnetting moves the border between network and host to the right. Every bit you borrow doubles the number of subnets and halves the size of each one.", "id": "Subnetting menggeser batas antara network dan host ke kanan. Setiap bit yang dipinjam menggandakan jumlah subnet dan membagi dua ukurannya."},
+          "example": {"en": "Going from /24 to /26 borrows 2 bits: 4 subnets with 64 addresses each.", "id": "Dari /24 ke /26 meminjam 2 bit: 4 subnet dengan 64 alamat masing-masing."}
+        },
+        {
+          "svg": "blocks",
+          "title": {"en": "Find the block", "id": "Temukan bloknya"},
+          "body": {"en": "Subtract the last mask octet that isn’t 0 from 256. That is the block size, and networks start at its multiples. Your address belongs to the block it falls into.", "id": "Kurangkan oktet mask terakhir yang bukan 0 dari 256. Itulah ukuran blok, dan network dimulai di kelipatannya. Alamatmu termasuk blok tempatnya berada."},
+          "example": {"en": "/26 has mask 192, so the block size is 256 − 192 = 64. Address .77 falls in the block that starts at .64.", "id": "/26 punya mask 192, jadi ukuran bloknya 256 − 192 = 64. Alamat .77 ada di blok yang dimulai dari .64."}
+        },
+        {
+          "svg": "line",
+          "title": {"en": "First, last, and the two you can’t use", "id": "Pertama, terakhir, dan dua yang tidak boleh dipakai"},
+          "body": {"en": "The first address of a block names the network. The last one is the broadcast, which reaches every host in the subnet. Hosts use everything in between.", "id": "Alamat pertama di blok adalah nama network-nya. Alamat terakhir adalah broadcast, yang menjangkau semua host di subnet. Host memakai semua alamat di antaranya."},
+          "example": {"en": "192.168.10.64/26: hosts .65 to .126, broadcast .127.", "id": "192.168.10.64/26: host .65 sampai .126, broadcast .127."}
+        },
+        {
+          "svg": "prefixes",
+          "title": {"en": "Count the hosts", "id": "Hitung jumlah host"},
+          "body": {"en": "A prefix leaves 32 minus the prefix as host bits. Usable hosts = 2 to the power of host bits, minus 2 for the network and broadcast addresses.", "id": "Prefix menyisakan bit host sebanyak 32 dikurangi prefix. Jumlah host = 2 pangkat bit host, dikurangi 2 untuk alamat network dan broadcast."},
+          "example": {"en": "/27 leaves 5 host bits: 2^5 − 2 = 30 hosts.", "id": "/27 menyisakan 5 bit host: 2^5 − 2 = 30 host."}
+        }
+      ],
+      "stages": [{"engine": "CA", "config": "ca_mask"}, {"engine": "CA", "config": "ca_subnet"}],
+      "quizPool": "q_L27",
+      "quizCount": 5
+    }
+  ],
+  "configs": {
+    "ca_mask": {
+      "domain": "ADDR",
+      "prompt": {"en": "Mask and size.", "id": "Mask dan ukuran."},
+      "rounds": [
+        {"generator": "mask", "params": {"prefix": [25, 27]}},
+        {"generator": "mask", "params": {"prefix": [28, 30]}},
+        {"generator": "mask", "params": {"prefix": [17, 23]}},
+        {"generator": "mask", "params": {"prefix": [9, 15]}}
+      ]
+    },
+    "ca_subnet": {
+      "domain": "ADDR",
+      "prompt": {"en": "Map the subnet.", "id": "Jabarkan subnet."},
+      "rounds": [
+        {"generator": "subnet", "params": {"prefix": [25, 27]}},
+        {"generator": "subnet", "params": {"prefix": [28, 30]}},
+        {"generator": "subnet", "params": {"prefix": [17, 23]}}
+      ]
+    }
+  },
+  "questions": {
+    "q_L27": [
+      {
+        "id": "q_L27_001",
+        "type": "generated",
+        "generator": "hosts",
+        "params": {"prefix": [24, 29]},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C3",
+        "tags": ["hosts"]
+      },
+      {
+        "id": "q_L27_002",
+        "type": "generated",
+        "generator": "hosts",
+        "params": {"prefix": [20, 23]},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["hosts"]
+      },
+      {
+        "id": "q_L27_003",
+        "type": "generated",
+        "generator": "mask",
+        "params": {"prefix": [25, 30]},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C3",
+        "tags": ["mask"]
+      },
+      {
+        "id": "q_L27_004",
+        "type": "generated",
+        "generator": "mask",
+        "params": {"prefix": [17, 23]},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["mask"]
+      },
+      {
+        "id": "q_L27_005",
+        "type": "generated",
+        "generator": "broadcast",
+        "params": {"prefix": [25, 29]},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["broadcast"]
+      },
+      {
+        "id": "q_L27_006",
+        "type": "generated",
+        "generator": "sameSubnet",
+        "params": {"prefix": [26, 29]},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 3,
+        "bloom": "C4",
+        "tags": ["subnetting"]
+      },
+      {
+        "id": "q_L27_007",
+        "type": "mcq",
+        "text": {"en": "A department has 50 devices. What is the smallest subnet that fits?", "id": "Sebuah departemen punya 50 perangkat. Subnet terkecil mana yang cukup?"},
+        "options": ["/26", "/27", "/25", "/28"],
+        "answer": [0],
+        "explain": {"en": "/26 leaves 6 host bits: 2^6 − 2 = 62 hosts, the first size that is at least 50.", "id": "/26 menyisakan 6 bit host: 2^6 − 2 = 62 host, ukuran pertama yang mencapai 50."},
+        "optionExplain": {
+          "1": {"en": "/27 holds only 30 hosts.", "id": "/27 hanya menampung 30 host."},
+          "2": {"en": "/25 works, but its 126 hosts waste more than half.", "id": "/25 cukup, tetapi dari 126 host lebih dari setengahnya terbuang."},
+          "3": {"en": "/28 holds only 14 hosts.", "id": "/28 hanya menampung 14 host."}
+        },
+        "hint": {"en": "Find the first power of 2, minus 2, that reaches 50.", "id": "Cari pangkat 2 pertama, dikurangi 2, yang mencapai 50."},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["planning"]
+      },
+      {
+        "id": "q_L27_008",
+        "type": "mcq",
+        "text": {"en": "How many /26 subnets fit in one /24?", "id": "Berapa subnet /26 yang muat dalam satu /24?"},
+        "options": ["4", "2", "8", "64"],
+        "answer": [0],
+        "explain": {"en": "From /24 to /26 you borrow 2 bits, and 2^2 = 4 subnets.", "id": "Dari /24 ke /26 kamu meminjam 2 bit, dan 2^2 = 4 subnet."},
+        "optionExplain": {
+          "1": {"en": "2 is the number of borrowed bits, and also how many /25 fit.", "id": "2 adalah jumlah bit yang dipinjam, dan juga jumlah /25 yang muat."},
+          "2": {"en": "8 is how many /27 fit.", "id": "8 adalah jumlah /27 yang muat."},
+          "3": {"en": "64 is the number of addresses in one /26.", "id": "64 adalah jumlah alamat dalam satu /26."}
+        },
+        "hint": {"en": "Count the borrowed bits, then raise 2 to that power.", "id": "Hitung bit yang dipinjam, lalu pangkatkan 2 dengan jumlah itu."},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C3",
+        "tags": ["subnetting"]
+      },
+      {
+        "id": "q_L27_009",
+        "type": "mcq",
+        "text": {"en": "Which prefix fits a link between two routers with the least waste while still having a network and a broadcast address?", "id": "Prefix mana yang paling hemat untuk link antara dua router, tetapi tetap punya alamat network dan broadcast?"},
+        "options": ["/30", "/24", "/29", "/32"],
+        "answer": [0],
+        "explain": {"en": "/30 has 4 addresses: network, two hosts, and broadcast. (A /31 also works on point-to-point links, without those two extra addresses.)", "id": "/30 punya 4 alamat: network, dua host, dan broadcast. (/31 juga bisa untuk link point-to-point, tanpa dua alamat tambahan itu.)"},
+        "optionExplain": {
+          "1": {"en": "/24 offers 254 hosts, and 252 would be wasted.", "id": "/24 menyediakan 254 host, dan 252 akan terbuang."},
+          "2": {"en": "/29 offers 6 hosts, and a link needs 2.", "id": "/29 menyediakan 6 host, padahal link hanya butuh 2."},
+          "3": {"en": "/32 is a single address, so two routers don’t fit.", "id": "/32 hanya satu alamat, jadi tidak cukup untuk dua router."}
+        },
+        "hint": {"en": "You need exactly two usable hosts.", "id": "Kamu butuh tepat dua host."},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["planning"]
+      },
+      {
+        "id": "q_L27_010",
+        "type": "tf",
+        "text": {"en": "You can give a PC the address 192.168.1.64 with mask 255.255.255.192.", "id": "Kamu bisa memberi PC alamat 192.168.1.64 dengan mask 255.255.255.192."},
+        "answer": false,
+        "explain": {"en": "With a block size of 64, .64 is where a subnet starts. It is the network address, so the first usable host is .65.", "id": "Dengan ukuran blok 64, .64 adalah awal sebuah subnet. Itu alamat network, jadi host pertama yang bisa dipakai adalah .65."},
+        "hint": {"en": "What is the block size, and is 64 a multiple of it?", "id": "Berapa ukuran bloknya, dan apakah 64 kelipatannya?"},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["network"]
+      },
+      {
+        "id": "q_L27_011",
+        "type": "short",
+        "text": {"en": "What is the block size of the mask 255.255.255.224? Type a number.", "id": "Berapa ukuran blok untuk mask 255.255.255.224? Ketik angkanya."},
+        "answer": ["32"],
+        "display": "32",
+        "explain": {"en": "256 − 224 = 32, so networks start at .0, .32, .64, .96, and so on.", "id": "256 − 224 = 32, jadi network dimulai di .0, .32, .64, .96, dan seterusnya."},
+        "hint": {"en": "Subtract the last octet from 256.", "id": "Kurangkan oktet terakhir dari 256."},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C3",
+        "tags": ["mask"]
+      },
+      {
+        "id": "q_L27_012",
+        "type": "mcq",
+        "text": {"en": "Why do you subtract 2 when you count usable hosts?", "id": "Mengapa dikurangi 2 saat menghitung jumlah host?"},
+        "options": [
+          {"en": "The network and broadcast addresses can’t be given to a host", "id": "Alamat network dan broadcast tidak boleh diberikan ke host"},
+          {"en": "The router and the switch each take one", "id": "Router dan switch masing-masing memakai satu"},
+          {"en": "DNS and DHCP need one each", "id": "DNS dan DHCP masing-masing butuh satu"},
+          {"en": "It is a safety margin", "id": "Sebagai cadangan"}
+        ],
+        "answer": [0],
+        "explain": {"en": "All host bits 0 names the network, and all host bits 1 is the broadcast. Neither can belong to one device.", "id": "Semua bit host 0 adalah nama network, dan semua bit host 1 adalah broadcast. Keduanya tidak bisa dimiliki satu perangkat."},
+        "optionExplain": {
+          "1": {"en": "A router does use an address, but it counts as a host.", "id": "Router memang memakai satu alamat, tetapi termasuk hitungan host."},
+          "2": {"en": "Servers use normal host addresses.", "id": "Server memakai alamat host biasa."},
+          "3": {"en": "The two addresses have a fixed job.", "id": "Kedua alamat itu punya tugas tetap."}
+        },
+        "hint": {"en": "Which addresses are first and last in every subnet?", "id": "Alamat apa yang pertama dan terakhir di setiap subnet?"},
+        "domain": "ADDR",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["hosts"]
+      }
+    ]
+  }
+}

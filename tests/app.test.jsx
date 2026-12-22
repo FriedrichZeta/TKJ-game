@@ -1,10 +1,24 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from '../src/App.jsx'
 import { GameStore } from '../src/store/GameStore.jsx'
-import { builtLevels, getConfig, getEntry, getLevel, getPool } from '../src/content/registry.js'
+import { builtLevels, getConfig, getEntry, getLevel } from '../src/content/registry.js'
+import { STANDARDS, WIRES } from '../src/content/cabling.js'
 import { encodeProgress, newProgress } from '../src/store/progress.js'
+
+// Remember what the generators produce, so the playthrough knows the answers.
+// tests/generators.test.js checks separately that those answers are right.
+const made = vi.hoisted(() => ({ problems: [], questions: [] }))
+vi.mock('../src/generators/index.js', async original => {
+  const real = await original()
+  const keep = f => (...args) => { const p = f(...args); made.problems.push(p); return p }
+  return {
+    ...real,
+    problems: Object.fromEntries(Object.entries(real.problems).map(([k, f]) => [k, keep(f)])),
+    resolveQuestion: q => { const r = real.resolveQuestion(q); made.questions.push(r); return r },
+  }
+})
 
 const start = () => render(<GameStore><App /></GameStore>)
 const click = async name => userEvent.click(await screen.findByRole('button', { name }))
@@ -29,9 +43,25 @@ const solve = {
       await userEvent.click(document.querySelector(`[data-drop="${item.target}"]`))
     }
   },
-  async quiz(pool, count) {
+  async CR(c) {
+    const tray = screen.getByRole('group', { name: 'Wires to place' })
+    for (const id of STANDARDS[c.standard]) await userEvent.click(within(tray).getByRole('button', { name: WIRES[id].text.en }))
+    await click('Crimp and test')
+  },
+  async CA(c) {
+    for (let n = 0; n < c.rounds.length; n++) {
+      const p = made.problems.findLast(x => x.text.en === document.getElementById('ca-text').textContent)
+      if (p.board) {
+        const bits = [...p.fields[0].answer.replace(' ', '')]
+        for (const [i, b] of bits.entries()) if (b === '1') await userEvent.click(screen.getByRole('button', { name: `Bit worth ${2 ** (7 - i)}` }))
+      } else for (const f of p.fields) await userEvent.type(screen.getByLabelText(f.label.en), f.answer)
+      await click('Check answer')
+      if (n + 1 < c.rounds.length) await click('Next problem')
+    }
+  },
+  async quiz(count) {
     for (let n = 0; n < count; n++) {
-      const q = pool.find(x => en(x.text) === document.getElementById('qz-text').textContent)
+      const q = made.questions.findLast(x => en(x.text) === document.getElementById('qz-text').textContent)
       if (q.type === 'short') await userEvent.type(screen.getByLabelText('Your answer'), q.answer[0])
       else if (q.type === 'tf') await userEvent.click(screen.getByRole('radio', { name: q.answer ? 'True' : 'False' }))
       else for (const a of q.answer) await userEvent.click(screen.getByLabelText(en(q.options[a])))
@@ -46,7 +76,12 @@ beforeEach(() => window.history.replaceState(null, ''))
 describe('the game', () => {
   it.each([...builtLevels])('%s can be played to 3 stars, and the result survives a reload', async id => {
     const level = getLevel(id)
-    await onboard()
+    // Give the level before it one star, so this one is unlocked.
+    const before = [...builtLevels].filter(x => getLevel(x).world === level.world && x < id)
+    const levels = Object.fromEntries(before.map(x => [x, { bestScore: 0.6, stars: 1, bestXp: 0, attempts: 1, lastPlayed: '' }]))
+    localStorage.setItem('netquest.progress', JSON.stringify({ ...newProgress({ name: 'Rani', avatar: 0, track: 'beginner', lang: 'en' }), levels }))
+    start()
+    await click('Continue as Rani')
     await click(new RegExp(`World ${level.world}:`))
     await click(new RegExp(`^${id}`))
     for (let i = 1; i < level.cards.length; i++) await click('Next card')
@@ -55,7 +90,7 @@ describe('the game', () => {
       await solve[s.engine](getConfig(s.config))
       await click('Continue')
     }
-    await solve.quiz(getPool(level.quizPool), level.quizCount)
+    await solve.quiz(level.quizCount)
     expect(screen.getByText('Mission complete')).toBeTruthy()
     expect(screen.getByText('+120')).toBeTruthy()
 

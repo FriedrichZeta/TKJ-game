@@ -1,13 +1,9 @@
 // Illustrations for the study cards, keyed by the card's "svg" field.
 // All use a 320 x 180 box, so 16-unit text stays readable on a 360 px phone.
-const INK = '#f4f7ff', NIGHT = '#0a1b3d', PANEL = '#224788', LINE = '#6f92d1'
-const CABLE = '#ff9a4d', OK = '#5fd99a', BLUE = '#4f8ff0', GOLD = '#ffd166', BAD = '#e5484d'
-const LAYER = { 7: '#ff9a4d', 6: '#ffb87f', 5: '#ffd166', 4: '#5fd99a', 3: '#6cc7f0', 2: '#8fb0ff', 1: '#c3cbe6' }
-
-const T = ({ x, y, children, fill = NIGHT, size = 16, anchor = 'middle', weight = 700, mono }) => (
-  <text x={x} y={y} fill={fill} fontSize={size} fontWeight={weight} textAnchor={anchor} dominantBaseline="central" fontFamily={mono ? 'ui-monospace, monospace' : undefined}>{children}</text>
-)
-const L = (en, id) => ({ en, id })
+import { BAD, CABLE, GOLD, INK, L, LAYER, LINE, NIGHT, OK, PANEL, T, wrap } from './kit.jsx'
+import { addressing } from './cardsAddressing.jsx'
+import { cabling } from './cardsCabling.jsx'
+import { numbers } from './cardsNumbers.jsx'
 
 function Controls({ tr }) {
   const rows = [L('Elimination', 'Eliminasi'), L('Substitution', 'Substitusi'), L('Engineering', 'Rekayasa teknik'), L('Administrative', 'Administratif'), L('PPE', 'APD')]
@@ -114,9 +110,8 @@ function Devices({ tr }) {
   ))
 }
 
-const wrap = Art => ({ tr }) => <svg viewBox="0 0 320 180" aria-hidden className="block w-full">{Art({ tr })}</svg>
-
 export const cardArt = {
   controls: wrap(Controls), signs: wrap(Signs), esd: wrap(Esd), emergency: wrap(Emergency),
   osi: wrap(Osi), tcpip: wrap(TcpIp), pdu: wrap(Pdu), devices: wrap(Devices),
+  ...numbers, ...cabling, ...addressing,
 }

@@ -1,9 +1,11 @@
 import catalog from './catalog.json'
 import world1 from './world1.json'
+import world2 from './world2.json'
 import world3 from './world3.json'
+import world4 from './world4.json'
 
 // To add a world's content, write its JSON pack and list it here.
-export const packs = [world1, world3]
+export const packs = [world1, world2, world3, world4]
 
 const levels = Object.fromEntries(packs.flatMap(p => p.levels).map(l => [l.id, l]))
 const configs = Object.assign({}, ...packs.map(p => p.configs))

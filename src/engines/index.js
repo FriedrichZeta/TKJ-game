@@ -1,3 +1,5 @@
+import Calculator from './Calculator.jsx'
+import Crimping from './Crimping.jsx'
 import DragDrop from './DragDrop.jsx'
 import Quiz from './Quiz.jsx'
 import Sequence from './Sequence.jsx'
@@ -8,4 +10,4 @@ import Sequence from './Sequence.jsx'
  * A mistake is {id, prompt, given: [], correct: [], explain}; its texts are
  * content strings, or {key, vars} for interface text, so results can switch language.
  */
-export const engines = { QZ: Quiz, DD: DragDrop, SQ: Sequence }
+export const engines = { QZ: Quiz, DD: DragDrop, SQ: Sequence, CR: Crimping, CA: Calculator }

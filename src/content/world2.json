@@ -1,0 +1,253 @@
+{
+  "levels": [
+    {
+      "id": "L08",
+      "world": 2,
+      "track": "beginner",
+      "domains": ["NETF"],
+      "objectives": ["NetPlus-1.7"],
+      "briefing": {"en": "Every address, mask, and color code in this workshop is a number in disguise. Learn to read binary and hexadecimal here, and subnetting will feel easy later.", "id": "Setiap alamat, mask, dan kode di bengkel ini sebenarnya angka yang menyamar. Kuasai biner dan heksadesimal di sini, dan subnetting nanti akan terasa mudah."},
+      "mission": {"en": "Build four numbers out of bits, then convert between six pairs of number systems.", "id": "Susun empat angka dari bit, lalu lakukan enam konversi antarsistem bilangan."},
+      "cards": [
+        {
+          "svg": "bits192",
+          "title": {"en": "Eight switches make a number", "id": "Delapan sakelar menjadi satu angka"},
+          "body": {"en": "Binary has only two digits, 0 and 1, because a circuit is easy to read as off or on. In a group of 8 bits, each position is worth twice the one to its right: 128, 64, 32, 16, 8, 4, 2, 1. Add up the positions that hold a 1.", "id": "Biner hanya punya dua digit, 0 dan 1, karena rangkaian listrik mudah dibaca sebagai mati atau menyala. Dalam kelompok 8 bit, setiap posisi bernilai dua kali posisi di kanannya: 128, 64, 32, 16, 8, 4, 2, 1. Jumlahkan posisi yang berisi 1."},
+          "example": {"en": "11000000 is 128 + 64 = 192, a number you will meet in many subnet masks.", "id": "11000000 adalah 128 + 64 = 192, angka yang akan sering kamu temui di subnet mask."}
+        },
+        {
+          "svg": "subtract",
+          "title": {"en": "From decimal to binary", "id": "Dari desimal ke biner"},
+          "body": {"en": "Start at 128 and ask whether it fits. If it does, write 1 and subtract it. If not, write 0 and move on to 64, then 32, down to 1.", "id": "Mulai dari 128 dan tanyakan apakah muat. Kalau muat, tulis 1 dan kurangi. Kalau tidak, tulis 0 dan lanjut ke 64, lalu 32, sampai 1."},
+          "example": {"en": "178 uses 128, 32, 16, and 2, so it is 1011 0010.", "id": "178 memakai 128, 32, 16, dan 2, jadi hasilnya 1011 0010."}
+        },
+        {
+          "svg": "nibbles",
+          "title": {"en": "Hexadecimal is short binary", "id": "Heksadesimal adalah biner versi singkat"},
+          "body": {"en": "Hexadecimal has 16 digits: 0 to 9, then A to F for 10 to 15. One hexadecimal digit is exactly 4 bits. Split a byte into two halves and translate each half.", "id": "Heksadesimal punya 16 digit: 0 sampai 9, lalu A sampai F untuk 10 sampai 15. Satu digit heksadesimal tepat 4 bit. Belah satu byte menjadi dua, lalu terjemahkan setiap bagian."},
+          "example": {"en": "1011 is 11, which is B. 0010 is 2. So 1011 0010 is B2.", "id": "1011 adalah 11, yaitu B. 0010 adalah 2. Jadi 1011 0010 adalah B2."}
+        },
+        {
+          "svg": "bases",
+          "title": {"en": "Where you will see them", "id": "Di mana kamu menemuinya"},
+          "body": {"en": "Subnet masks make sense in binary. Octal, with digits 0 to 7, shows up in Linux file permissions. MAC and IPv6 addresses are written in hexadecimal.", "id": "Subnet mask mudah dipahami dalam biner. Oktal, dengan digit 0 sampai 7, muncul di izin file Linux. Alamat MAC dan IPv6 ditulis dalam heksadesimal."},
+          "example": {"en": "In chmod 755, the 7 is 111 in binary: read, write, and execute are all on.", "id": "Pada chmod 755, angka 7 adalah 111 dalam biner: baca, tulis, dan eksekusi semuanya aktif."}
+        }
+      ],
+      "stages": [{"engine": "CA", "config": "ca_bits"}, {"engine": "CA", "config": "ca_convert"}],
+      "quizPool": "q_L08",
+      "quizCount": 5
+    }
+  ],
+  "configs": {
+    "ca_bits": {
+      "domain": "NETF",
+      "prompt": {"en": "Build the number.", "id": "Susun angkanya."},
+      "rounds": [
+        {"generator": "bits", "params": {"min": 3, "max": 15}},
+        {"generator": "bits", "params": {"min": 17, "max": 62}},
+        {"generator": "bits", "params": {"min": 65, "max": 190}},
+        {"generator": "bits", "params": {"min": 129, "max": 254}}
+      ]
+    },
+    "ca_convert": {
+      "domain": "NETF",
+      "prompt": {"en": "Convert the number.", "id": "Ubah angkanya."},
+      "rounds": [
+        {"generator": "convert", "params": {"from": 2, "to": 10, "min": 17, "max": 254}},
+        {"generator": "convert", "params": {"from": 10, "to": 16, "min": 17, "max": 254}},
+        {"generator": "convert", "params": {"from": 16, "to": 10, "min": 17, "max": 254}},
+        {"generator": "convert", "params": {"from": 2, "to": 16, "min": 17, "max": 254}},
+        {"generator": "convert", "params": {"from": 8, "to": 10, "min": 17, "max": 254}},
+        {"generator": "convert", "params": {"from": 10, "to": 8, "min": 17, "max": 254}}
+      ]
+    }
+  },
+  "questions": {
+    "q_L08": [
+      {
+        "id": "q_L08_001",
+        "type": "generated",
+        "generator": "convert",
+        "params": {"from": 2, "to": 10},
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C3",
+        "tags": ["binary"]
+      },
+      {
+        "id": "q_L08_002",
+        "type": "generated",
+        "generator": "convert",
+        "params": {"from": 10, "to": 2},
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["binary"]
+      },
+      {
+        "id": "q_L08_003",
+        "type": "generated",
+        "generator": "convert",
+        "params": {"from": 16, "to": 10},
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.8"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["hexadecimal"]
+      },
+      {
+        "id": "q_L08_004",
+        "type": "generated",
+        "generator": "convert",
+        "params": {"from": 2, "to": 16},
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.8"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["hexadecimal", "binary"]
+      },
+      {
+        "id": "q_L08_005",
+        "type": "generated",
+        "generator": "convert",
+        "params": {"from": 10, "to": 8},
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 3,
+        "bloom": "C3",
+        "tags": ["octal"]
+      },
+      {
+        "id": "q_L08_006",
+        "type": "mcq",
+        "text": {"en": "How many different values can 8 bits hold?", "id": "Berapa banyak nilai berbeda yang bisa ditampung 8 bit?"},
+        "options": ["256", "255", "128", "16"],
+        "answer": [0],
+        "explain": {"en": "Each bit doubles the count: 2^8 = 256 values, from 0 to 255.", "id": "Setiap bit menggandakan jumlahnya: 2^8 = 256 nilai, dari 0 sampai 255."},
+        "optionExplain": {
+          "1": {"en": "255 is the highest value. Zero counts too, so there are 256.", "id": "255 adalah nilai tertinggi. Nol juga dihitung, jadi ada 256."},
+          "2": {"en": "128 is the value of the leftmost bit, or what 7 bits can hold.", "id": "128 adalah nilai bit paling kiri, atau kapasitas 7 bit."},
+          "3": {"en": "16 is what 4 bits can hold.", "id": "16 adalah kapasitas 4 bit."}
+        },
+        "hint": {"en": "Each extra bit doubles the number of combinations.", "id": "Setiap tambahan bit menggandakan jumlah kombinasi."},
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["binary"]
+      },
+      {
+        "id": "q_L08_007",
+        "type": "short",
+        "text": {"en": "Which hexadecimal digit stands for decimal 15?", "id": "Digit heksadesimal apa yang mewakili desimal 15?"},
+        "answer": ["f", "0xf"],
+        "display": "F",
+        "explain": {"en": "The letters run from A = 10 to F = 15.", "id": "Hurufnya berurutan dari A = 10 sampai F = 15."},
+        "hint": {"en": "Count on from A = 10.", "id": "Hitung maju dari A = 10."},
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.8"],
+        "difficulty": 1,
+        "bloom": "C1",
+        "tags": ["hexadecimal"]
+      },
+      {
+        "id": "q_L08_008",
+        "type": "mcq",
+        "text": {"en": "Which of these can’t be an octal number?", "id": "Mana yang tidak mungkin bilangan oktal?"},
+        "options": ["782", "755", "644", "100"],
+        "answer": [0],
+        "explain": {"en": "Octal only uses the digits 0 to 7, so a number with an 8 can’t be octal.", "id": "Oktal hanya memakai digit 0 sampai 7, jadi angka yang mengandung 8 tidak mungkin oktal."},
+        "optionExplain": {
+          "1": {"en": "7 and 5 are both valid octal digits.", "id": "7 dan 5 adalah digit oktal yang sah."},
+          "2": {"en": "6 and 4 are both valid octal digits.", "id": "6 dan 4 adalah digit oktal yang sah."},
+          "3": {"en": "1 and 0 are valid in every number system here.", "id": "1 dan 0 sah di semua sistem bilangan ini."}
+        },
+        "hint": {"en": "How many digits does octal have, counting from 0?", "id": "Oktal punya berapa digit, dihitung dari 0?"},
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["octal"]
+      },
+      {
+        "id": "q_L08_009",
+        "type": "tf",
+        "text": {"en": "One octet of an IPv4 address can be 256.", "id": "Satu oktet pada alamat IPv4 bisa bernilai 256."},
+        "answer": false,
+        "explain": {"en": "An octet is 8 bits, and 1111 1111 is 255. That is the highest value.", "id": "Satu oktet adalah 8 bit, dan 1111 1111 adalah 255. Itulah nilai tertingginya."},
+        "hint": {"en": "What do you get when all 8 bits are 1?", "id": "Berapa hasilnya kalau kedelapan bit bernilai 1?"},
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["binary", "ipv4"]
+      },
+      {
+        "id": "q_L08_010",
+        "type": "mcq",
+        "text": {"en": "A MAC address has 48 bits. How many hexadecimal digits does it take to write one?", "id": "Alamat MAC punya 48 bit. Berapa digit heksadesimal untuk menuliskannya?"},
+        "options": ["12", "6", "16", "48"],
+        "answer": [0],
+        "explain": {"en": "One hexadecimal digit holds 4 bits, and 48 ÷ 4 = 12.", "id": "Satu digit heksadesimal menampung 4 bit, dan 48 ÷ 4 = 12."},
+        "optionExplain": {
+          "1": {"en": "6 is the number of bytes. Each byte takes two hexadecimal digits.", "id": "6 adalah jumlah byte. Setiap byte butuh dua digit heksadesimal."},
+          "2": {"en": "16 is the number of digits in the system, not in the address.", "id": "16 adalah jumlah digit dalam sistemnya, bukan dalam alamatnya."},
+          "3": {"en": "That would be the length in binary.", "id": "Itu panjangnya kalau ditulis dalam biner."}
+        },
+        "hint": {"en": "How many bits fit in one hexadecimal digit?", "id": "Berapa bit yang muat di satu digit heksadesimal?"},
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.1"],
+        "difficulty": 2,
+        "bloom": "C3",
+        "tags": ["hexadecimal", "mac"]
+      },
+      {
+        "id": "q_L08_011",
+        "type": "multi",
+        "text": {"en": "Which of these equal decimal 16?", "id": "Mana yang sama dengan desimal 16?"},
+        "options": [
+          {"en": "Binary 10000", "id": "Biner 10000"},
+          {"en": "Octal 20", "id": "Oktal 20"},
+          {"en": "Hexadecimal 10", "id": "Heksadesimal 10"},
+          {"en": "Hexadecimal 16", "id": "Heksadesimal 16"}
+        ],
+        "answer": [0, 1, 2],
+        "explain": {"en": "The same amount looks different in each system: 1 × 16 in binary and hexadecimal, 2 × 8 in octal.", "id": "Jumlah yang sama terlihat berbeda di tiap sistem: 1 × 16 dalam biner dan heksadesimal, 2 × 8 dalam oktal."},
+        "optionExplain": {"3": {"en": "Hexadecimal 16 is 1 × 16 + 6 = 22.", "id": "Heksadesimal 16 adalah 1 × 16 + 6 = 22."}},
+        "hint": {"en": "In every system, 10 means “one times the base”.", "id": "Di setiap sistem, 10 berarti “satu kali basisnya”."},
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 3,
+        "bloom": "C4",
+        "tags": ["bases"]
+      },
+      {
+        "id": "q_L08_012",
+        "type": "mcq",
+        "text": {"en": "Why do computers work in binary?", "id": "Mengapa komputer bekerja dengan biner?"},
+        "options": [
+          {"en": "A circuit can reliably tell two states apart, such as low and high voltage", "id": "Rangkaian bisa membedakan dua keadaan dengan andal, misalnya tegangan rendah dan tinggi"},
+          {"en": "Binary numbers are shorter to write", "id": "Angka biner lebih pendek ditulis"},
+          {"en": "Binary is the only way to store letters", "id": "Biner satu-satunya cara menyimpan huruf"},
+          {"en": "It uses fewer cables", "id": "Kabel yang dipakai lebih sedikit"}
+        ],
+        "answer": [0],
+        "explain": {"en": "Two clearly separate states survive electrical noise well, so a 0 is rarely mistaken for a 1.", "id": "Dua keadaan yang jelas berbeda tahan terhadap gangguan listrik, jadi 0 jarang tertukar dengan 1."},
+        "optionExplain": {
+          "1": {"en": "They are longer: decimal 192 takes 8 binary digits.", "id": "Justru lebih panjang: desimal 192 butuh 8 digit biner."},
+          "2": {"en": "Letters are stored as numbers, and any number system could describe them.", "id": "Huruf disimpan sebagai angka, dan sistem bilangan apa pun bisa menuliskannya."},
+          "3": {"en": "The number of cables doesn’t depend on the number system.", "id": "Jumlah kabel tidak bergantung pada sistem bilangan."}
+        },
+        "hint": {"en": "Think about what a switch can do.", "id": "Pikirkan apa yang bisa dilakukan sebuah sakelar."},
+        "domain": "NETF",
+        "objectives": ["NetPlus-1.7"],
+        "difficulty": 1,
+        "bloom": "C2",
+        "tags": ["binary"]
+      }
+    ]
+  }
+}

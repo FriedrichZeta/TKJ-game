@@ -112,3 +112,57 @@ describe('SQ', () => {
     expect(screen.getByRole('button', { name: /hint/i }).disabled).toBe(true)
   })
 })
+
+describe('CR', () => {
+  it('shows where a swapped wire really goes and scores the first test', async () => {
+    const done = mount('CR', getConfig('cr_568b'))
+    const wire = async name => userEvent.click(within(screen.getByRole('group', { name: 'Wires to place' })).getByRole('button', { name }))
+    for (const w of ['White-orange', 'Orange', 'Green', 'Blue', 'White-blue', 'White-green', 'White-brown', 'Brown']) await wire(w)
+    await click('Crimp and test')
+    expect(screen.getByText('Pin 3 lights pin 6 at the far end')).toBeTruthy()
+    expect(screen.getByText('In T568B, white-green goes on pin 3.')).toBeTruthy()
+    await wire('White-green')
+    await wire('Green')
+    await click('Crimp and test')
+    await click('Continue')
+    expect(done.mock.calls[0][0]).toMatchObject({ score: 6, maxScore: 8 })
+    expect(done.mock.calls[0][0].mistakes.map(m => m.id).sort()).toEqual(['g', 'wg'])
+  })
+})
+
+describe('CA', () => {
+  const type = (label, v) => userEvent.type(screen.getByLabelText(label), v)
+  const config = { prompt: 'x', rounds: [{ generator: 'mask', params: { prefix: [26, 26] } }, { generator: 'mask', params: { prefix: [30, 30] } }] }
+
+  it('gives a point per field and explains the wrong one', async () => {
+    const done = mount('CA', config)
+    await type('Subnet mask', '255,255,255,192')
+    await type('Usable hosts', '64{Enter}')
+    expect(screen.getByText('1 of 2 right')).toBeTruthy()
+    expect(screen.getByText('Correct: 62')).toBeTruthy()
+    expect(screen.getByLabelText('Subnet mask').getAttribute('aria-invalid')).toBeNull()
+    await click('Next problem')
+    expect(screen.getByLabelText('Subnet mask').value).toBe('')
+    await type('Subnet mask', '255.255.255.252')
+    await type('Usable hosts', '2')
+    await click('Check answer')
+    await click('Continue')
+    expect(done.mock.calls[0][0]).toMatchObject({ score: 3, maxScore: 4, mistakes: [{ given: [{ en: 'Usable hosts 64' }], correct: [{ en: 'Usable hosts 62' }] }] })
+  })
+  it('sends focus to the first empty field and grades nothing yet', async () => {
+    mount('CA', config)
+    await type('Subnet mask', '255.255.255.192{Enter}')
+    expect(document.activeElement).toBe(screen.getByLabelText('Usable hosts'))
+    expect(screen.queryByText(/right$/)).toBeNull()
+  })
+  it('reads a number from the bit board', async () => {
+    const done = mount('CA', { prompt: 'x', rounds: [{ generator: 'bits', params: { min: 192, max: 192 } }] })
+    await click('Bit worth 128')
+    await click('Bit worth 64')
+    await click('Bit worth 1')
+    await click('Bit worth 1')
+    await click('Check answer')
+    await click('Continue')
+    expect(done.mock.calls[0][0]).toMatchObject({ score: 1, maxScore: 1, mistakes: [] })
+  })
+})

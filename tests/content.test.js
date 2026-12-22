@@ -4,6 +4,8 @@ import frameworks from '../src/content/frameworks.json'
 import { packs, getLevel, getConfig, getPool, builtLevels } from '../src/content/registry.js'
 import { cardArt } from '../src/art/cardArt.jsx'
 import { engines } from '../src/engines/index.js'
+import { STANDARDS } from '../src/content/cabling.js'
+import { problems, resolveQuestion } from '../src/generators/index.js'
 import en from '../src/i18n/en.json'
 import id from '../src/i18n/id.json'
 
@@ -54,12 +56,25 @@ describe.each([...builtLevels])('level %s', levelId => {
       expect(engines[s.engine]).toBeTruthy()
       const c = getConfig(s.config)
       expect(bilingual(c.prompt)).toBe(true)
+      if (s.engine === 'CA') {
+        for (const r of c.rounds) expect(problems[r.generator]?.(r.params).fields.length, r.generator).toBeGreaterThan(0)
+        continue
+      }
+      for (const h of c.hints) expect(bilingual(h)).toBe(true)
+      if (s.engine === 'CR') {
+        expect(STANDARDS[c.standard]).toHaveLength(8)
+        continue
+      }
       for (const i of c.items) {
         expect(bilingual(i.text) && bilingual(i.explain), i.id).toBe(true)
         if (s.engine === 'DD') expect(c.targets.some(t => t.id === i.target), i.id).toBe(true)
       }
-      for (const h of c.hints) expect(bilingual(h)).toBe(true)
     }
+  })
+  it('matches the engines and domains listed in the catalog', () => {
+    const entry = all.find(l => l.id === levelId)
+    expect([...new Set(level.stages.map(s => s.engine))]).toEqual(entry.engines)
+    expect(level.domains).toEqual(entry.domains)
   })
 
   const pool = getPool(level.quizPool)
@@ -67,7 +82,8 @@ describe.each([...builtLevels])('level %s', levelId => {
     expect(pool.length).toBeGreaterThanOrEqual(10)
     expect(new Set(pool.map(q => q.id)).size).toBe(pool.length)
   })
-  it.each(pool.map(q => [q.id, q]))('%s is complete', (_, q) => {
+  it.each(pool.map(q => [q.id, q]))('%s is complete', (_, raw) => {
+    const q = resolveQuestion(raw)
     for (const k of ['text', 'explain', 'hint']) expect(bilingual(q[k]), k).toBe(true)
     expect(frameworks.domains[q.domain]).toBeTruthy()
     expect(q.objectives.length).toBeGreaterThan(0)

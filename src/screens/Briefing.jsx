@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Avatar from '../art/Avatar.jsx'
 import { cardArt } from '../art/cardArt.jsx'
 import { getEntry, getLevel, getPool } from '../content/registry.js'
+import { resolveQuestion } from '../generators/index.js'
 import Quiz from '../engines/Quiz.jsx'
 import { shuffle } from '../engines/shared.jsx'
 import { useI18n } from '../i18n/index.jsx'
@@ -69,7 +70,7 @@ export default function Briefing({ route, go }) {
   const level = getLevel(levelId)
   const [mode, setMode] = useState('cards') // cards | pretest | passed | failed
   const [score, setScore] = useState(0)
-  const [pretest] = useState(() => shuffle(getPool(level.quizPool)).slice(0, PRETEST))
+  const [pretest] = useState(() => shuffle(getPool(level.quizPool)).slice(0, PRETEST).map(q => resolveQuestion(q)))
   const [read, setRead] = useState(!!progress.levels[levelId]?.stars)
   const onLast = useRef(() => setRead(true)).current
   const world = level.world

@@ -21,7 +21,9 @@ const Cable = ({ d, rows, className }) => (
 export default function WorldMap({ go }) {
   const { t, tr } = useI18n()
   const { progress } = useGame()
-  const next = worlds.flatMap(w => w.levels).find(l => levelState(progress, l.id) === 'open')
+  const isOpen = l => levelState(progress, l.id) === 'open'
+  const mine = worlds.filter(w => w.track === progress.profile.track)
+  const next = [...mine, ...worlds].flatMap(w => w.levels).find(isOpen)
 
   return (
     <div className="mx-auto max-w-5xl py-4">

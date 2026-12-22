@@ -70,7 +70,7 @@ describe('unlocking', () => {
     expect(levelState(p, 'L01', built)).toBe('done')
   })
   it('reports world states', () => {
-    expect([1, 2, 3, 8].map(w => worldState(rani(), w).state)).toEqual(['open', 'soon', 'open', 'soon'])
+    expect([1, 2, 3, 4, 5, 8].map(w => worldState(rani(), w).state)).toEqual(['open', 'open', 'open', 'open', 'soon', 'soon'])
   })
 })
 
