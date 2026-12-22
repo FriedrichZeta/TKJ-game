@@ -1,0 +1,29 @@
+{
+  "domains": {
+    "SAF": {"en": "Safety and professional practice", "id": "Keselamatan dan praktik profesional"},
+    "BIZ": {"en": "Business process and careers", "id": "Proses bisnis dan karier"},
+    "TREND": {"en": "Emerging technology", "id": "Perkembangan teknologi"},
+    "HW": {"en": "Hardware and test equipment", "id": "Perangkat keras dan alat ukur"},
+    "OS": {"en": "Operating systems and Linux", "id": "Sistem operasi dan Linux"},
+    "NETF": {"en": "Networking fundamentals", "id": "Dasar jaringan"},
+    "ADDR": {"en": "Addressing and planning", "id": "Pengalamatan dan perencanaan"},
+    "MEDIA": {"en": "Wired, wireless, and telecom media", "id": "Media kabel, nirkabel, dan telekomunikasi"},
+    "SWRT": {"en": "Switching and routing", "id": "Switching dan routing"},
+    "SEC": {"en": "Security", "id": "Keamanan"},
+    "SRV": {"en": "Server services", "id": "Layanan server"},
+    "CLOUD": {"en": "Virtualization, cloud, IoT, automation", "id": "Virtualisasi, cloud, IoT, otomasi"},
+    "TS": {"en": "Troubleshooting", "id": "Pemecahan masalah"}
+  },
+  "frameworks": {
+    "APlus1": {"name": "CompTIA A+ Core 1 (220-1201)"},
+    "APlus2": {"name": "CompTIA A+ Core 2 (220-1202)", "domains": {"SAF": ["4.x"], "BIZ": ["4.x"]}},
+    "NetPlus": {"name": "CompTIA Network+ N10-009", "domains": {"NETF": ["1.x"], "SWRT": ["2.x"], "SRV": ["3.x"], "SEC": ["4.x"], "TS": ["5.x"]}},
+    "CCNA": {"name": "Cisco CCNA 200-301 v2.0", "domains": {"ADDR": ["1.x"], "SWRT": ["2.x", "3.x"], "SEC": ["4.x"], "CLOUD": ["5.x"]}}
+  },
+  "localCurricula": {
+    "ID-TKJ": {
+      "name": "SMK TKJ (Indonesia)",
+      "map": {"SAF": "E.K3LH", "ADDR": "F.Perencanaan dan Pengalamatan", "SWRT": "F.Pemasangan dan Konfigurasi", "SEC": "F.Keamanan", "SRV": "F.Administrasi Sistem"}
+    }
+  }
+}

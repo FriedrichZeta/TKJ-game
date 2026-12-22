@@ -1,0 +1,80 @@
+{
+  "worlds": [
+    {"id": 1, "track": "beginner", "title": {"en":"Onboarding Hub","id":"Pusat Orientasi"}, "levels": [
+      {"id": "L01", "title": {"en":"Safe in the Server Room","id":"Aman di Ruang Server"}, "engines": ["SQ","DD"], "domains": ["SAF"]},
+      {"id": "L02", "title": {"en":"Tidy Is Professional","id":"Rapi Itu Profesional"}, "engines": ["DD","HS"], "domains": ["SAF"]},
+      {"id": "L03", "title": {"en":"The Network Business Process","id":"Proses Bisnis Jaringan"}, "engines": ["SQ","QZ"], "domains": ["BIZ"]},
+      {"id": "L04", "title": {"en":"Technology Timeline","id":"Lini Masa Teknologi"}, "engines": ["DD","SQ"], "domains": ["TREND"]},
+      {"id": "L05", "title": {"en":"Careers and Certifications","id":"Karier dan Sertifikasi"}, "engines": ["DD","QZ"], "domains": ["BIZ"]},
+      {"id": "L06", "title": {"en":"A Networking Business Idea","id":"Ide Usaha Jaringan"}, "engines": ["BS","DD"], "domains": ["BIZ"]},
+      {"id": "L07", "title": {"en":"Test Equipment Lab","id":"Lab Alat Ukur"}, "engines": ["MR","QZ"], "domains": ["HW"]},
+      {"id": "BOSS1", "title": {"en":"Safety and Equipment Inspection","id":"Inspeksi Keselamatan dan Peralatan"}, "engines": ["BB"], "domains": ["SAF","BIZ","HW"]}
+    ]},
+    {"id": 2, "track": "beginner", "title": {"en":"Hardware Workshop","id":"Bengkel Perangkat Keras"}, "levels": [
+      {"id": "L08", "title": {"en":"Number Systems","id":"Sistem Bilangan"}, "engines": ["CA"], "domains": ["NETF"]},
+      {"id": "L09", "title": {"en":"Logic Gates","id":"Gerbang Logika"}, "engines": ["CA","DD"], "domains": ["HW"]},
+      {"id": "L10", "title": {"en":"Know the Components","id":"Kenali Komponen"}, "engines": ["DD","QZ"], "domains": ["HW"]},
+      {"id": "L11", "title": {"en":"Build a PC","id":"Merakit PC"}, "engines": ["SQ","TB"], "domains": ["HW","SAF"]},
+      {"id": "L12", "title": {"en":"Firmware and OS Installation","id":"Firmware dan Instalasi OS"}, "engines": ["SQ","QZ"], "domains": ["OS"]},
+      {"id": "L13", "title": {"en":"Maintenance and Repair","id":"Perawatan dan Perbaikan"}, "engines": ["TS"], "domains": ["TS","HW"]},
+      {"id": "L14", "title": {"en":"First Linux Terminal","id":"Terminal Linux Pertama"}, "engines": ["CL"], "domains": ["OS"]},
+      {"id": "BOSS2", "title": {"en":"Workshop Technician","id":"Teknisi Bengkel"}, "engines": ["BB"], "domains": ["HW","OS"]}
+    ]},
+    {"id": 3, "track": "beginner", "title": {"en":"Network City","id":"Kota Jaringan"}, "levels": [
+      {"id": "L15", "title": {"en":"OSI and TCP/IP Models","id":"Model OSI dan TCP/IP"}, "engines": ["SQ","DD"], "domains": ["NETF"]},
+      {"id": "L16", "title": {"en":"Packet Journey","id":"Perjalanan Paket"}, "engines": ["PJ"], "domains": ["NETF"]},
+      {"id": "L17", "title": {"en":"Media and Cables","id":"Media dan Kabel"}, "engines": ["DD","QZ"], "domains": ["MEDIA"]},
+      {"id": "L18", "title": {"en":"Crimping Master","id":"Jago Crimping"}, "engines": ["CR","SQ"], "domains": ["MEDIA","HW"]},
+      {"id": "L19", "title": {"en":"Topologies and Devices","id":"Topologi dan Perangkat"}, "engines": ["TB","DD"], "domains": ["NETF"]},
+      {"id": "L20", "title": {"en":"IPv4 Addresses","id":"Alamat IPv4"}, "engines": ["CA","TB"], "domains": ["ADDR"]},
+      {"id": "L21", "title": {"en":"IPv6 Basics","id":"Dasar IPv6"}, "engines": ["CA","QZ"], "domains": ["ADDR","TREND"]},
+      {"id": "L22", "title": {"en":"Network Services","id":"Layanan Jaringan"}, "engines": ["PJ","DD"], "domains": ["NETF"]},
+      {"id": "L23", "title": {"en":"Telecommunications","id":"Telekomunikasi"}, "engines": ["DD","QZ"], "domains": ["MEDIA"]},
+      {"id": "L24", "title": {"en":"Security Basics","id":"Dasar Keamanan"}, "engines": ["QZ","DD"], "domains": ["SEC"]},
+      {"id": "BOSS3", "title": {"en":"First Office LAN","id":"LAN Kantor Pertama"}, "engines": ["BB"], "domains": ["NETF","ADDR"]}
+    ]},
+    {"id": 4, "track": "intermediate", "title": {"en":"Planning Tower","id":"Menara Perencanaan"}, "levels": [
+      {"id": "L25", "title": {"en":"Requirements Analysis","id":"Analisis Kebutuhan"}, "engines": ["QZ","DD"], "domains": ["ADDR","BIZ"]},
+      {"id": "L26", "title": {"en":"Design the Topology","id":"Rancang Topologi"}, "engines": ["TB"], "domains": ["ADDR"]},
+      {"id": "L27", "title": {"en":"Subnetting Sprint","id":"Sprint Subnetting"}, "engines": ["CA"], "domains": ["ADDR"]},
+      {"id": "L28", "title": {"en":"CIDR and VLSM","id":"CIDR dan VLSM"}, "engines": ["CA","TB"], "domains": ["ADDR"]},
+      {"id": "L29", "title": {"en":"Structured Cabling","id":"Pengkabelan Terstruktur"}, "engines": ["SQ","MR"], "domains": ["MEDIA"]},
+      {"id": "L30", "title": {"en":"Wireless Networks","id":"Jaringan Nirkabel"}, "engines": ["DD","TB","CA"], "domains": ["MEDIA"]},
+      {"id": "L31", "title": {"en":"VoIP","id":"VoIP"}, "engines": ["CF","CL"], "domains": ["MEDIA"]},
+      {"id": "L32", "title": {"en":"Fiber Optics Basics","id":"Dasar Fiber Optik"}, "engines": ["DD","SQ"], "domains": ["MEDIA"]},
+      {"id": "L33", "title": {"en":"FTTH and OTDR","id":"FTTH dan OTDR"}, "engines": ["CA","MR"], "domains": ["MEDIA"]},
+      {"id": "BOSS4", "title": {"en":"Design a Campus Network","id":"Rancang Jaringan Kampus"}, "engines": ["BB"], "domains": ["ADDR","MEDIA"]}
+    ]},
+    {"id": 5, "track": "intermediate", "title": {"en":"Routing Control Center","id":"Pusat Kendali Routing"}, "levels": [
+      {"id": "L34", "title": {"en":"Meet RouterOS","id":"Kenalan dengan RouterOS"}, "engines": ["CL"], "domains": ["SWRT"]},
+      {"id": "L35", "title": {"en":"Meet Cisco IOS","id":"Kenalan dengan Cisco IOS"}, "engines": ["CL"], "domains": ["SWRT"]},
+      {"id": "L36", "title": {"en":"VLANs and Switching","id":"VLAN dan Switching"}, "engines": ["CL","TB"], "domains": ["SWRT"]},
+      {"id": "L37", "title": {"en":"Static Routing","id":"Routing Statis"}, "engines": ["CL","TB"], "domains": ["SWRT"]},
+      {"id": "L38", "title": {"en":"Dynamic Routing","id":"Routing Dinamis"}, "engines": ["CL","TS"], "domains": ["SWRT"]},
+      {"id": "L39", "title": {"en":"NAT and Internet Gateway","id":"NAT dan Gateway Internet"}, "engines": ["CL","TS"], "domains": ["SWRT"]},
+      {"id": "L40", "title": {"en":"Proxy Server","id":"Server Proxy"}, "engines": ["CL","CF"], "domains": ["SWRT","SRV"]},
+      {"id": "L41", "title": {"en":"QoS and Hotspot","id":"QoS dan Hotspot"}, "engines": ["CL","CA"], "domains": ["SWRT"]},
+      {"id": "L42", "title": {"en":"Load Balancing and Failover","id":"Load Balancing dan Failover"}, "engines": ["CL","TB"], "domains": ["SWRT"]},
+      {"id": "BOSS5", "title": {"en":"Branch Office Gateway","id":"Gateway Kantor Cabang"}, "engines": ["BB"], "domains": ["SWRT"]}
+    ]},
+    {"id": 6, "track": "advanced", "title": {"en":"Security Fortress","id":"Benteng Keamanan"}, "levels": [
+      {"id": "L43", "title": {"en":"Threats and Attacks","id":"Ancaman dan Serangan"}, "engines": ["DD","QZ"], "domains": ["SEC"]},
+      {"id": "L44", "title": {"en":"Firewalls and ACLs","id":"Firewall dan ACL"}, "engines": ["CF","CL"], "domains": ["SEC"]},
+      {"id": "L45", "title": {"en":"Hardening and Security Testing","id":"Hardening dan Uji Keamanan"}, "engines": ["TS","CL"], "domains": ["SEC"]},
+      {"id": "L46", "title": {"en":"Centralized Authentication","id":"Autentikasi Terpusat"}, "engines": ["DD","CF"], "domains": ["SEC"]},
+      {"id": "L47", "title": {"en":"IDS/IPS","id":"IDS/IPS"}, "engines": ["CF","TS"], "domains": ["SEC"]},
+      {"id": "L48", "title": {"en":"Cryptography","id":"Kriptografi"}, "engines": ["CA","DD"], "domains": ["SEC"]},
+      {"id": "BOSS6", "title": {"en":"Midnight Attack","id":"Serangan Tengah Malam"}, "engines": ["BB"], "domains": ["SEC"]}
+    ]},
+    {"id": 7, "track": "advanced", "title": {"en":"Server City","id":"Kota Server"}, "levels": [
+      {"id": "L49", "title": {"en":"Remote Access and DHCP Server","id":"Akses Jarak Jauh dan DHCP Server"}, "engines": ["CL","CF"], "domains": ["SRV"]},
+      {"id": "L50", "title": {"en":"DNS Server","id":"DNS Server"}, "engines": ["CF","CL"], "domains": ["SRV"]},
+      {"id": "L51", "title": {"en":"Web and Database Server","id":"Web dan Database Server"}, "engines": ["CL","CF"], "domains": ["SRV"]},
+      {"id": "L52", "title": {"en":"File, FTP, and Mail Server","id":"File, FTP, dan Mail Server"}, "engines": ["CL","CF"], "domains": ["SRV"]},
+      {"id": "L53", "title": {"en":"VPN, Hosting, Virtualization, Monitoring","id":"VPN, Hosting, Virtualisasi, Monitoring"}, "engines": ["CL","DD"], "domains": ["SRV","CLOUD"]},
+      {"id": "L54", "title": {"en":"IoT and Automation","id":"IoT dan Otomasi"}, "engines": ["TB","CF"], "domains": ["CLOUD"]},
+      {"id": "BOSS7", "title": {"en":"Mini Data Center","id":"Mini Data Center"}, "engines": ["BB"], "domains": ["SRV"]}
+    ]},
+    {"id": 8, "track": "practice", "title": {"en":"Exam and Career Hall","id":"Balai Ujian dan Karier"}, "levels": []}
+  ]
+}

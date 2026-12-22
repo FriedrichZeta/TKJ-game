@@ -1,0 +1,307 @@
+{
+  "levels": [
+    {
+      "id": "L01",
+      "world": 1,
+      "track": "beginner",
+      "domains": ["SAF"],
+      "objectives": ["APlus2-4.4", "APlus2-4.5"],
+      "briefing": {
+        "en": "Welcome to Packetline! Today you help me replace a UPS in the server room. Nobody touches a rack here until I know they can go home in one piece.",
+        "id": "Selamat datang di Packetline! Hari ini kamu bantu aku mengganti UPS di ruang server. Di sini tidak ada yang boleh menyentuh rak sebelum aku yakin dia bisa pulang dengan selamat."
+      },
+      "mission": {
+        "en": "Rank the risk controls, then choose the right one for eight real situations.",
+        "id": "Urutkan pengendalian risiko, lalu pilih yang tepat untuk delapan situasi nyata."
+      },
+      "cards": [
+        {
+          "svg": "controls",
+          "title": {"en": "Remove the danger first", "id": "Singkirkan bahayanya dulu"},
+          "body": {
+            "en": "A hazard is anything that can cause harm. The hierarchy of controls ranks the fixes from most to least effective: elimination, substitution, engineering controls, administrative controls, then PPE. PPE comes last because the hazard is still there.",
+            "id": "Bahaya (hazard) adalah apa pun yang bisa mencelakai. Hierarki pengendalian mengurutkan solusinya dari yang paling efektif: eliminasi, substitusi, rekayasa teknik, administratif, lalu APD. APD paling akhir karena bahayanya sendiri masih ada."
+          },
+          "example": {
+            "en": "A cable crosses a walkway. Rerouting it (elimination) beats a “mind your step” sign (administrative).",
+            "id": "Ada kabel melintang di jalur jalan. Memindahkan jalurnya (eliminasi) lebih baik daripada tanda “awas tersandung” (administratif)."
+          }
+        },
+        {
+          "svg": "signs",
+          "title": {"en": "Read signs by shape and color", "id": "Baca rambu dari bentuk dan warnanya"},
+          "body": {
+            "en": "ISO 7010 signs work without words. A red circle with a slash forbids, a blue circle requires, a yellow triangle warns, and a green square or rectangle shows a safe exit or first aid.",
+            "id": "Rambu ISO 7010 bisa dipahami tanpa kata-kata. Lingkaran merah bergaris miring melarang, lingkaran biru mewajibkan, segitiga kuning memperingatkan, dan persegi hijau menunjukkan jalan keluar aman atau P3K."
+          },
+          "example": {
+            "en": "A blue circle showing safety glasses means you must wear them past this point.",
+            "id": "Lingkaran biru bergambar kacamata berarti kamu wajib memakai kacamata pelindung mulai dari titik itu."
+          }
+        },
+        {
+          "svg": "esd",
+          "title": {"en": "Protect yourself and the parts", "id": "Lindungi dirimu dan komponennya"},
+          "body": {
+            "en": "Before opening a device, shut it down and unplug it. An antistatic wrist strap then drains static charge from your body, so electrostatic discharge (ESD) can’t damage the parts. Never wear the strap when working on live, high-voltage equipment such as the inside of a power supply.",
+            "id": "Sebelum membuka perangkat, matikan dan cabut kabel listriknya. Gelang antistatik lalu mengalirkan muatan statis dari tubuhmu, sehingga electrostatic discharge (ESD) tidak merusak komponen. Jangan pernah memakai gelang ini saat menangani alat bertegangan tinggi yang masih aktif, misalnya bagian dalam power supply."
+          },
+          "example": {
+            "en": "You can damage a RAM module with a discharge too small to feel.",
+            "id": "Modul RAM bisa rusak oleh pelepasan muatan yang terlalu kecil untuk kamu rasakan."
+          }
+        },
+        {
+          "svg": "emergency",
+          "title": {"en": "When something goes wrong", "id": "Saat terjadi keadaan darurat"},
+          "body": {
+            "en": "If someone is being shocked, cut the power before you touch them. For a fire, raise the alarm and get out unless it is small and you are trained. On energized equipment use an extinguisher rated for electrical fires, such as CO2, and never water.",
+            "id": "Jika seseorang tersengat listrik, putuskan arusnya sebelum menyentuh orang itu. Jika ada kebakaran, bunyikan alarm dan keluar, kecuali apinya kecil dan kamu sudah terlatih. Untuk peralatan yang masih dialiri listrik, gunakan pemadam untuk kebakaran listrik seperti CO2, dan jangan pernah pakai air."
+          },
+          "example": {
+            "en": "On your first day, find the exits, the alarm, the extinguisher, and the power cutoff.",
+            "id": "Di hari pertama, cari tahu letak pintu keluar, alarm, alat pemadam, dan pemutus listrik."
+          }
+        }
+      ],
+      "stages": [
+        {"engine": "SQ", "config": "sq_controls"},
+        {"engine": "DD", "config": "dd_controls"}
+      ],
+      "quizPool": "q_L01",
+      "quizCount": 5
+    }
+  ],
+  "configs": {
+    "sq_controls": {
+      "domain": "SAF",
+      "prompt": {
+        "en": "Put the risk controls in order, from most effective to least effective.",
+        "id": "Urutkan pengendalian risiko dari yang paling efektif sampai yang paling tidak efektif."
+      },
+      "first": {"en": "Most effective", "id": "Paling efektif"},
+      "last": {"en": "Least effective", "id": "Paling tidak efektif"},
+      "items": [
+        {"id": "elimination", "text": {"en": "Elimination", "id": "Eliminasi"}, "explain": {"en": "Elimination is first: with the hazard gone, nothing is left to go wrong.", "id": "Eliminasi yang pertama: kalau bahayanya hilang, tidak ada lagi yang bisa mencelakai."}},
+        {"id": "substitution", "text": {"en": "Substitution", "id": "Substitusi"}, "explain": {"en": "Substitution is second: it swaps the hazard for something less dangerous.", "id": "Substitusi yang kedua: bahaya diganti dengan sesuatu yang lebih aman."}},
+        {"id": "engineering", "text": {"en": "Engineering controls", "id": "Rekayasa teknik"}, "explain": {"en": "Engineering controls are third: the hazard stays, but a physical barrier keeps people away from it.", "id": "Rekayasa teknik yang ketiga: bahayanya tetap ada, tetapi penghalang fisik memisahkannya dari orang."}},
+        {"id": "administrative", "text": {"en": "Administrative controls", "id": "Pengendalian administratif"}, "explain": {"en": "Administrative controls are fourth: rules and training only work when people follow them.", "id": "Pengendalian administratif yang keempat: aturan dan pelatihan hanya berhasil kalau orang mematuhinya."}},
+        {"id": "ppe", "text": {"en": "Personal protective equipment (PPE)", "id": "Alat pelindung diri (APD)"}, "explain": {"en": "PPE is last: it protects one person, and only while it is worn correctly.", "id": "APD yang terakhir: hanya melindungi satu orang, itu pun selama dipakai dengan benar."}}
+      ],
+      "hints": [
+        {"en": "Start with the control that makes the hazard disappear completely.", "id": "Mulai dari pengendalian yang membuat bahayanya hilang sama sekali."},
+        {"en": "Physical changes beat rules, and rules beat equipment you wear.", "id": "Perubahan fisik lebih kuat dari aturan, dan aturan lebih kuat dari perlengkapan yang dipakai."}
+      ]
+    },
+    "dd_controls": {
+      "domain": "SAF",
+      "prompt": {
+        "en": "What type of control is each action?",
+        "id": "Termasuk jenis pengendalian apa setiap tindakan ini?"
+      },
+      "targets": [
+        {"id": "elimination", "text": {"en": "Elimination", "id": "Eliminasi"}},
+        {"id": "substitution", "text": {"en": "Substitution", "id": "Substitusi"}},
+        {"id": "engineering", "text": {"en": "Engineering controls", "id": "Rekayasa teknik"}},
+        {"id": "administrative", "text": {"en": "Administrative controls", "id": "Pengendalian administratif"}},
+        {"id": "ppe", "text": {"en": "PPE", "id": "APD"}}
+      ],
+      "items": [
+        {"id": "i1", "target": "elimination", "text": {"en": "Mount the camera at ground level so nobody has to climb", "id": "Merakit kamera di lantai bawah supaya tidak ada yang perlu memanjat"}, "explain": {"en": "Without the climb, the risk of falling is gone, so this is elimination.", "id": "Tanpa memanjat, risiko jatuh hilang, jadi ini eliminasi."}},
+        {"id": "i2", "target": "elimination", "text": {"en": "Remove the broken UPS from the walkway", "id": "Menyingkirkan UPS rusak dari jalur jalan"}, "explain": {"en": "Taking the obstacle away removes the hazard itself, so this is elimination.", "id": "Menyingkirkan penghalang berarti menghilangkan bahayanya sendiri, jadi ini eliminasi."}},
+        {"id": "i3", "target": "substitution", "text": {"en": "Use a water-based cleaner in place of a flammable solvent", "id": "Memakai pembersih berbahan dasar air sebagai ganti pelarut yang mudah terbakar"}, "explain": {"en": "A dangerous product is swapped for a safer one, so this is substitution.", "id": "Bahan berbahaya diganti dengan yang lebih aman, jadi ini substitusi."}},
+        {"id": "i4", "target": "engineering", "text": {"en": "Fit a cover over exposed power terminals", "id": "Memasang penutup pada terminal listrik yang terbuka"}, "explain": {"en": "The cover is a physical barrier between people and the hazard, so this is an engineering control.", "id": "Penutup adalah penghalang fisik antara orang dan bahaya, jadi ini rekayasa teknik."}},
+        {"id": "i5", "target": "engineering", "text": {"en": "Install guardrails around the open raised-floor area", "id": "Memasang pagar pengaman di sekeliling lantai raised floor yang terbuka"}, "explain": {"en": "Guardrails physically keep people away from the opening, so this is an engineering control.", "id": "Pagar pengaman secara fisik menjauhkan orang dari lubang, jadi ini rekayasa teknik."}},
+        {"id": "i6", "target": "administrative", "text": {"en": "Rotate staff to shorten time in the noisy room", "id": "Menggilir petugas supaya lebih singkat berada di ruang bising"}, "explain": {"en": "It changes how people work, not the noise itself, so this is an administrative control.", "id": "Yang diubah adalah cara kerja, bukan kebisingannya, jadi ini pengendalian administratif."}},
+        {"id": "i7", "target": "administrative", "text": {"en": "Require safety training before server room access", "id": "Mewajibkan pelatihan K3 sebelum masuk ruang server"}, "explain": {"en": "Training and access rules guide behavior, so this is an administrative control.", "id": "Pelatihan dan aturan akses mengatur perilaku, jadi ini pengendalian administratif."}},
+        {"id": "i8", "target": "ppe", "text": {"en": "Wear safety glasses while drilling a cable route", "id": "Memakai kacamata pelindung saat mengebor jalur kabel"}, "explain": {"en": "You wear it on your body, so it is PPE.", "id": "Ini dipakai di badan, jadi termasuk APD."}}
+      ],
+      "hints": [
+        {"en": "Ask whether the hazard is still there. If it is gone, that is elimination.", "id": "Tanyakan apakah bahayanya masih ada. Kalau sudah hilang, itu eliminasi."},
+        {"en": "Barriers are engineering, rules and schedules are administrative, and anything you wear is PPE.", "id": "Penghalang itu rekayasa teknik, aturan dan jadwal itu administratif, dan apa pun yang dipakai itu APD."}
+      ]
+    }
+  },
+  "questions": {
+    "q_L01": [
+      {
+        "id": "q_L01_001",
+        "type": "mcq",
+        "text": {"en": "Why do you wear an antistatic wrist strap when replacing RAM?", "id": "Mengapa kamu memakai gelang antistatik saat mengganti RAM?"},
+        "options": [
+          {"en": "To drain static charge so it can’t damage the parts", "id": "Untuk mengalirkan muatan statis supaya tidak merusak komponen"},
+          {"en": "To protect you from mains voltage", "id": "Untuk melindungimu dari tegangan listrik dari stopkontak"},
+          {"en": "To keep your hand from slipping", "id": "Supaya tanganmu tidak tergelincir"},
+          {"en": "To cool the module before you touch it", "id": "Untuk mendinginkan modul sebelum disentuh"}
+        ],
+        "answer": [0],
+        "explain": {"en": "The strap keeps you at the same electrical potential as the equipment, so no electrostatic discharge (ESD) passes through the parts.", "id": "Gelang ini menyamakan potensial listrik tubuhmu dengan perangkat, sehingga tidak ada electrostatic discharge (ESD) yang melewati komponen."},
+        "optionExplain": {
+          "1": {"en": "The strap protects parts, not people. Unplugging the device is what protects you.", "id": "Gelang ini melindungi komponen, bukan orang. Yang melindungimu adalah mencabut kabel listriknya."},
+          "2": {"en": "It is an electrical connection and gives no grip.", "id": "Fungsinya sebagai penghubung listrik, bukan penambah cengkeraman."},
+          "3": {"en": "The strap has no cooling effect.", "id": "Gelang ini tidak punya efek pendingin."}
+        },
+        "hint": {"en": "Think about what builds up on your body when you walk on carpet.", "id": "Ingat apa yang menumpuk di tubuhmu saat berjalan di atas karpet."},
+        "domain": "SAF", "objectives": ["APlus2-4.4"], "difficulty": 1, "bloom": "C2", "tags": ["esd"]
+      },
+      {
+        "id": "q_L01_002",
+        "type": "mcq",
+        "text": {"en": "A blue circle with a white symbol hangs on the server room door. What does it tell you?", "id": "Ada lingkaran biru dengan simbol putih di pintu ruang server. Apa artinya?"},
+        "options": [
+          {"en": "You must do what it shows", "id": "Kamu wajib melakukan yang ditunjukkan"},
+          {"en": "You must not do what it shows", "id": "Kamu dilarang melakukan yang ditunjukkan"},
+          {"en": "There is a hazard nearby", "id": "Ada bahaya di sekitar sini"},
+          {"en": "This is the way to safety", "id": "Ini jalan menuju tempat aman"}
+        ],
+        "answer": [0],
+        "explain": {"en": "In ISO 7010 a blue circle is a mandatory action, for example “wear ear protection”.", "id": "Dalam ISO 7010, lingkaran biru adalah tindakan wajib, misalnya “pakai pelindung telinga”."},
+        "optionExplain": {
+          "1": {"en": "Prohibition signs are red circles with a slash.", "id": "Rambu larangan berupa lingkaran merah bergaris miring."},
+          "2": {"en": "Warning signs are yellow triangles.", "id": "Rambu peringatan berupa segitiga kuning."},
+          "3": {"en": "Safe condition signs are green squares or rectangles.", "id": "Rambu kondisi aman berupa persegi hijau."}
+        },
+        "hint": {"en": "Red forbids, yellow warns, green is safe. What is left?", "id": "Merah melarang, kuning memperingatkan, hijau aman. Apa yang tersisa?"},
+        "domain": "SAF", "objectives": ["APlus2-4.4"], "difficulty": 1, "bloom": "C1", "tags": ["signs"]
+      },
+      {
+        "id": "q_L01_003",
+        "type": "tf",
+        "text": {"en": "You should wear an antistatic wrist strap while working inside a live power supply.", "id": "Kamu harus memakai gelang antistatik saat mengerjakan bagian dalam power supply yang masih menyala."},
+        "answer": false,
+        "explain": {"en": "The strap connects your body to ground, which makes a shock more dangerous. Don’t open a power supply at all: its capacitors can hold a dangerous charge even when unplugged, so replace the whole unit.", "id": "Gelang itu menghubungkan tubuhmu ke ground, sehingga sengatan jadi lebih berbahaya. Jangan membuka power supply sama sekali: kapasitornya bisa menyimpan muatan berbahaya meski kabel sudah dicabut, jadi ganti satu unit utuh."},
+        "hint": {"en": "Where does the strap connect your body to?", "id": "Ke mana gelang itu menghubungkan tubuhmu?"},
+        "domain": "SAF", "objectives": ["APlus2-4.4"], "difficulty": 2, "bloom": "C3", "tags": ["esd", "electrical"]
+      },
+      {
+        "id": "q_L01_004",
+        "type": "multi",
+        "text": {"en": "You will drill through a ceiling to run a cable. Which items are PPE?", "id": "Kamu akan mengebor plafon untuk jalur kabel. Mana yang termasuk APD?"},
+        "options": [
+          {"en": "Safety glasses", "id": "Kacamata pelindung"},
+          {"en": "Dust mask", "id": "Masker debu"},
+          {"en": "Warning tape around the area", "id": "Pita peringatan di sekeliling area"},
+          {"en": "Work permit", "id": "Surat izin kerja"}
+        ],
+        "answer": [0, 1],
+        "explain": {"en": "PPE is worn on the body, so the glasses and the mask count. The tape and the permit help, but nobody wears them.", "id": "APD dipakai di badan, jadi kacamata dan masker termasuk. Pita dan surat izin memang membantu, tetapi tidak dipakai di badan."},
+        "optionExplain": {
+          "2": {"en": "Warning tape is an administrative control: it asks people to stay out.", "id": "Pita peringatan adalah pengendalian administratif: meminta orang tidak masuk."},
+          "3": {"en": "A work permit is an administrative control.", "id": "Surat izin kerja adalah pengendalian administratif."}
+        },
+        "hint": {"en": "The first P stands for “personal”: you wear it.", "id": "APD itu alat pelindung “diri”: kamu memakainya di badan."},
+        "domain": "SAF", "objectives": ["APlus2-4.4"], "difficulty": 1, "bloom": "C2", "tags": ["ppe"]
+      },
+      {
+        "id": "q_L01_005",
+        "type": "mcq",
+        "text": {"en": "A small fire starts in a rack that still has power. You are trained to respond. Which extinguisher is suitable?", "id": "Ada api kecil di rak yang masih dialiri listrik. Kamu sudah terlatih menanganinya. Pemadam mana yang cocok?"},
+        "options": [
+          {"en": "Carbon dioxide (CO2)", "id": "Karbon dioksida (CO2)"},
+          {"en": "Water", "id": "Air"},
+          {"en": "Standard foam", "id": "Busa biasa"},
+          {"en": "Wet towel", "id": "Handuk basah"}
+        ],
+        "answer": [0],
+        "explain": {"en": "CO2 doesn’t conduct electricity and leaves no residue on equipment. Leave quickly if the fire grows, because CO2 also displaces the oxygen you breathe.", "id": "CO2 tidak menghantarkan listrik dan tidak meninggalkan residu pada perangkat. Segera keluar kalau api membesar, karena CO2 juga menggeser oksigen yang kamu hirup."},
+        "optionExplain": {
+          "1": {"en": "Water conducts electricity and can shock you.", "id": "Air menghantarkan listrik dan bisa membuatmu tersengat."},
+          "2": {"en": "Standard foam contains water, so it can conduct electricity.", "id": "Busa biasa mengandung air, jadi bisa menghantarkan listrik."},
+          "3": {"en": "A wet towel conducts electricity and puts your hands next to the fire.", "id": "Handuk basah menghantarkan listrik dan membuat tanganmu dekat dengan api."}
+        },
+        "hint": {"en": "Rule out everything that contains water.", "id": "Coret semua yang mengandung air."},
+        "domain": "SAF", "objectives": ["APlus2-4.4"], "difficulty": 2, "bloom": "C3", "tags": ["fire"]
+      },
+      {
+        "id": "q_L01_006",
+        "type": "mcq",
+        "text": {"en": "A coworker is being shocked and can’t let go of a cable. What do you do first?", "id": "Rekan kerjamu tersengat listrik dan tidak bisa melepaskan kabel. Apa yang kamu lakukan pertama kali?"},
+        "options": [
+          {"en": "Cut the power without touching them", "id": "Putuskan listrik tanpa menyentuhnya"},
+          {"en": "Pull them away by the arm", "id": "Tarik lengannya supaya lepas"},
+          {"en": "Start CPR right away", "id": "Langsung lakukan CPR (RJP)"},
+          {"en": "Pour water on the cable", "id": "Siram kabelnya dengan air"}
+        ],
+        "answer": [0],
+        "explain": {"en": "While current is flowing, touching them can shock you too. Cut the power, call for emergency help, then give first aid if you are trained.", "id": "Selama arus masih mengalir, menyentuhnya bisa membuatmu ikut tersengat. Putuskan listrik, hubungi layanan darurat, lalu beri pertolongan pertama kalau kamu terlatih."},
+        "optionExplain": {
+          "1": {"en": "The current can pass through them into you.", "id": "Arusnya bisa mengalir dari tubuhnya ke tubuhmu."},
+          "2": {"en": "CPR may be needed later, but only once the power is off.", "id": "CPR mungkin diperlukan nanti, tetapi hanya setelah listrik padam."},
+          "3": {"en": "Water conducts electricity and makes it worse.", "id": "Air menghantarkan listrik dan memperburuk keadaan."}
+        },
+        "hint": {"en": "A second victim can’t help the first one.", "id": "Korban kedua tidak bisa menolong korban pertama."},
+        "domain": "SAF", "objectives": ["APlus2-4.4"], "difficulty": 2, "bloom": "C3", "tags": ["electrical", "emergency"]
+      },
+      {
+        "id": "q_L01_007",
+        "type": "short",
+        "text": {"en": "Which risk control is the most effective? Type one word.", "id": "Pengendalian risiko mana yang paling efektif? Ketik satu kata."},
+        "answer": ["elimination", "eliminasi", "eliminate", "eliminating"],
+        "display": {"en": "Elimination", "id": "Eliminasi"},
+        "explain": {"en": "Elimination removes the hazard completely, so nobody has to rely on barriers, rules, or equipment.", "id": "Eliminasi menghilangkan bahaya sepenuhnya, sehingga tidak ada yang perlu bergantung pada penghalang, aturan, atau perlengkapan."},
+        "hint": {"en": "It starts with E, and the hazard is gone afterwards.", "id": "Diawali huruf E, dan setelahnya bahaya itu hilang."},
+        "domain": "SAF", "objectives": ["APlus2-4.4"], "difficulty": 1, "bloom": "C1", "tags": ["controls"]
+      },
+      {
+        "id": "q_L01_008",
+        "type": "mcq",
+        "text": {"en": "What does “three points of contact” on a ladder mean?", "id": "Apa arti “tiga titik kontak” saat memakai tangga?"},
+        "options": [
+          {"en": "Two feet and one hand, or two hands and one foot, are always on the ladder", "id": "Dua kaki dan satu tangan, atau dua tangan dan satu kaki, selalu menempel di tangga"},
+          {"en": "Three people hold the ladder", "id": "Tiga orang memegangi tangga"},
+          {"en": "The ladder touches the wall in three places", "id": "Tangga menyentuh dinding di tiga tempat"},
+          {"en": "You take a rest every three steps", "id": "Kamu beristirahat setiap tiga anak tangga"}
+        ],
+        "answer": [0],
+        "explain": {"en": "Keeping three limbs on the ladder means one slip doesn’t become a fall. Carry tools in a belt so your hands stay free.", "id": "Dengan tiga anggota tubuh tetap di tangga, satu kali terpeleset tidak langsung membuatmu jatuh. Bawa alat di sabuk supaya tanganmu bebas."},
+        "optionExplain": {
+          "1": {"en": "A helper can steady the ladder, but the rule is about the climber.", "id": "Teman boleh memegangi tangga, tetapi aturan ini tentang orang yang memanjat."},
+          "2": {"en": "The rule is about your hands and feet, not the wall.", "id": "Aturan ini tentang tangan dan kakimu, bukan dinding."},
+          "3": {"en": "The rule is about grip, not rest.", "id": "Aturan ini tentang pegangan, bukan istirahat."}
+        },
+        "hint": {"en": "You have four limbs. How many may move at once?", "id": "Kamu punya dua tangan dan dua kaki. Berapa yang boleh bergerak bersamaan?"},
+        "domain": "SAF", "objectives": ["APlus2-4.4"], "difficulty": 1, "bloom": "C2", "tags": ["height"]
+      },
+      {
+        "id": "q_L01_009",
+        "type": "mcq",
+        "text": {"en": "A 40 kg server must go into the top of a rack. What is the safest way?", "id": "Server seberat 40 kg harus dipasang di bagian atas rak. Bagaimana cara paling aman?"},
+        "options": [
+          {"en": "Use a server lift with a second person", "id": "Pakai alat angkat server bersama satu rekan"},
+          {"en": "Lift it alone, bending at the waist", "id": "Angkat sendiri sambil membungkuk"},
+          {"en": "Lift it alone, but quickly", "id": "Angkat sendiri, tetapi cepat"},
+          {"en": "Stand on a chair and pull it up", "id": "Berdiri di kursi lalu menariknya ke atas"}
+        ],
+        "answer": [0],
+        "explain": {"en": "The lift carries the weight, and the second person guides the server onto the rails. For lighter loads, bend your knees, keep your back straight, and hold the load close.", "id": "Alat angkat menahan bebannya, dan rekanmu mengarahkan server ke rel. Untuk beban lebih ringan, tekuk lutut, jaga punggung tetap lurus, dan dekatkan beban ke badan."},
+        "optionExplain": {
+          "1": {"en": "Bending at the waist puts the load on your lower back.", "id": "Membungkuk membuat punggung bawahmu menahan beban."},
+          "2": {"en": "Speed adds strain and takes away control.", "id": "Gerakan cepat menambah tekanan dan mengurangi kendali."},
+          "3": {"en": "A chair can tip or slide. It is not made for this.", "id": "Kursi bisa terguling atau bergeser, dan bukan dibuat untuk ini."}
+        },
+        "hint": {"en": "What takes the weight off people completely?", "id": "Apa yang membuat orang tidak perlu menahan bebannya sama sekali?"},
+        "domain": "SAF", "objectives": ["APlus2-4.4"], "difficulty": 1, "bloom": "C3", "tags": ["lifting"]
+      },
+      {
+        "id": "q_L01_010",
+        "type": "mcq",
+        "text": {"en": "A UPS battery is leaking. Where do you look up how to handle the chemical safely?", "id": "Baterai UPS bocor. Di mana kamu mencari cara menangani bahan kimianya dengan aman?"},
+        "options": [
+          {"en": "The safety data sheet (SDS)", "id": "Lembar data keselamatan (SDS)"},
+          {"en": "The network diagram", "id": "Diagram jaringan"},
+          {"en": "The purchase invoice", "id": "Faktur pembelian"},
+          {"en": "The service level agreement (SLA)", "id": "Service level agreement (SLA)"}
+        ],
+        "answer": [0],
+        "explain": {"en": "The SDS lists a product’s hazards, the PPE to wear, first aid, and how to clean up and dispose of it.", "id": "SDS berisi bahaya suatu produk, APD yang harus dipakai, pertolongan pertama, serta cara membersihkan dan membuangnya."},
+        "optionExplain": {
+          "1": {"en": "It shows how devices connect, not what is inside a battery.", "id": "Isinya hubungan antarperangkat, bukan isi baterai."},
+          "2": {"en": "It shows the price and the seller, not the hazards.", "id": "Isinya harga dan penjual, bukan bahayanya."},
+          "3": {"en": "An SLA covers the service promised to a customer.", "id": "SLA berisi layanan yang dijanjikan kepada pelanggan."}
+        },
+        "hint": {"en": "Every hazardous product comes with a document made for this.", "id": "Setiap produk berbahaya punya dokumen khusus untuk ini."},
+        "domain": "SAF", "objectives": ["APlus2-4.5"], "difficulty": 2, "bloom": "C2", "tags": ["chemicals", "documentation"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "levels": [
+    {
+      "id": "L15",
+      "world": 3,
+      "track": "beginner",
+      "domains": ["NETF"],
+      "objectives": ["NetPlus-1.1"],
+      "briefing": {
+        "en": "A customer says “the network is down”, and that could mean a hundred things. We search layer by layer, so nobody guesses. Learn the layers and you will speak the same language as every technician here.",
+        "id": "Pelanggan bilang “jaringannya mati”, padahal artinya bisa seratus hal. Kita mencarinya lapis demi lapis supaya tidak menebak-nebak. Kuasai lapisannya, dan kamu akan bicara bahasa yang sama dengan semua teknisi di sini."
+      },
+      "mission": {
+        "en": "Build the seven-layer stack, then file nine networking terms under the right layer.",
+        "id": "Susun tujuh lapisan, lalu tempatkan sembilan istilah jaringan di lapisan yang tepat."
+      },
+      "cards": [
+        {
+          "svg": "osi",
+          "title": {"en": "Seven layers, seven jobs", "id": "Tujuh lapisan, tujuh tugas"},
+          "body": {
+            "en": "The OSI model splits communication into seven layers, and each one serves the layer above it. From 7 down to 1 they are Application, Presentation, Session, Transport, Network, Data Link, and Physical.",
+            "id": "Model OSI membagi komunikasi menjadi tujuh lapisan, dan setiap lapisan melayani lapisan di atasnya. Dari 7 ke 1: Application, Presentation, Session, Transport, Network, Data Link, dan Physical."
+          },
+          "example": {
+            "en": "No link light on the port? Start at layer 1: check the cable.",
+            "id": "Lampu link di port mati? Mulai dari lapisan 1: periksa kabelnya."
+          }
+        },
+        {
+          "svg": "tcpip",
+          "title": {"en": "TCP/IP uses four", "id": "TCP/IP memakai empat"},
+          "body": {
+            "en": "Real networks run on the TCP/IP model: Application, Transport, Internet, and Link. Its Application layer covers OSI layers 5 to 7, and its Link layer covers layers 1 and 2. Some books call the Link layer Network Access.",
+            "id": "Jaringan nyata berjalan dengan model TCP/IP: Application, Transport, Internet, dan Link. Lapisan Application mencakup lapisan OSI 5 sampai 7, dan lapisan Link mencakup lapisan 1 dan 2. Sebagian buku menyebut lapisan Link sebagai Network Access."
+          },
+          "example": {
+            "en": "IP works at OSI layer 3, which is the Internet layer in TCP/IP.",
+            "id": "IP bekerja di lapisan 3 OSI, yaitu lapisan Internet di TCP/IP."
+          }
+        },
+        {
+          "svg": "pdu",
+          "title": {"en": "Data gets wrapped on the way down", "id": "Data dibungkus saat turun lapisan"},
+          "body": {
+            "en": "Each layer adds its own header, which is called encapsulation. The name of the unit (PDU) changes too: data, then segment, packet, frame, and finally bits. The receiver unwraps it in reverse.",
+            "id": "Setiap lapisan menambahkan header sendiri, dan ini disebut encapsulation. Nama unitnya (PDU) juga berubah: data, lalu segment, packet, frame, dan akhirnya bit. Penerima membukanya dengan urutan terbalik."
+          },
+          "example": {
+            "en": "With UDP, the layer 4 unit is called a datagram.",
+            "id": "Pada UDP, unit di lapisan 4 disebut datagram."
+          }
+        },
+        {
+          "svg": "devices",
+          "title": {"en": "Devices live at layers too", "id": "Perangkat juga punya lapisan"},
+          "body": {
+            "en": "A hub (layer 1) only repeats signals. A switch (layer 2) forwards frames by MAC address, and a router (layer 3) forwards packets by IP address.",
+            "id": "Hub (lapisan 1) hanya mengulang sinyal. Switch (lapisan 2) meneruskan frame berdasarkan alamat MAC, dan router (lapisan 3) meneruskan packet berdasarkan alamat IP."
+          },
+          "example": {
+            "en": "Two PCs in one LAN need only a switch. To reach another network they need a router.",
+            "id": "Dua PC dalam satu LAN cukup memakai switch. Untuk mencapai jaringan lain, keduanya butuh router."
+          }
+        }
+      ],
+      "stages": [
+        {"engine": "SQ", "config": "sq_osi"},
+        {"engine": "DD", "config": "dd_osi"}
+      ],
+      "quizPool": "q_L15",
+      "quizCount": 5
+    }
+  ],
+  "configs": {
+    "sq_osi": {
+      "domain": "NETF",
+      "prompt": {
+        "en": "Build the OSI model, from layer 7 at the top to layer 1 at the bottom.",
+        "id": "Susun model OSI, dari lapisan 7 di atas sampai lapisan 1 di bawah."
+      },
+      "countDown": true,
+      "first": {"en": "Closest to the user", "id": "Paling dekat dengan pengguna"},
+      "last": {"en": "Closest to the cable", "id": "Paling dekat dengan kabel"},
+      "items": [
+        {"id": "application", "text": {"en": "Application", "id": "Application"}, "explain": {"en": "Application is layer 7: it gives programs such as browsers access to the network.", "id": "Application adalah lapisan 7: memberi program seperti browser akses ke jaringan."}},
+        {"id": "presentation", "text": {"en": "Presentation", "id": "Presentation"}, "explain": {"en": "Presentation is layer 6: it handles data formats, encryption, and compression.", "id": "Presentation adalah lapisan 6: mengurus format data, enkripsi, dan kompresi."}},
+        {"id": "session", "text": {"en": "Session", "id": "Session"}, "explain": {"en": "Session is layer 5: it opens, manages, and closes conversations between applications.", "id": "Session adalah lapisan 5: membuka, mengatur, dan menutup percakapan antaraplikasi."}},
+        {"id": "transport", "text": {"en": "Transport", "id": "Transport"}, "explain": {"en": "Transport is layer 4: it carries data end to end with TCP or UDP and uses port numbers.", "id": "Transport adalah lapisan 4: membawa data dari ujung ke ujung dengan TCP atau UDP dan memakai nomor port."}},
+        {"id": "network", "text": {"en": "Network", "id": "Network"}, "explain": {"en": "Network is layer 3: it handles IP addresses and routing between networks.", "id": "Network adalah lapisan 3: mengurus alamat IP dan routing antarjaringan."}},
+        {"id": "datalink", "text": {"en": "Data Link", "id": "Data Link"}, "explain": {"en": "Data Link is layer 2: it delivers frames on the local link using MAC addresses.", "id": "Data Link adalah lapisan 2: mengantar frame di link lokal memakai alamat MAC."}},
+        {"id": "physical", "text": {"en": "Physical", "id": "Physical"}, "explain": {"en": "Physical is layer 1: cables, connectors, and the signals that carry bits.", "id": "Physical adalah lapisan 1: kabel, konektor, dan sinyal yang membawa bit."}}
+      ],
+      "hints": [
+        {"en": "The top layer is the one your apps use. The bottom one is the one you can touch.", "id": "Lapisan teratas dipakai oleh aplikasimu. Lapisan terbawah bisa kamu sentuh."},
+        {"en": "Memory aid from 7 to 1: All People Seem To Need Data Processing.", "id": "Bantuan hafalan dari 7 ke 1: All People Seem To Need Data Processing."}
+      ]
+    },
+    "dd_osi": {
+      "domain": "NETF",
+      "prompt": {
+        "en": "Which layer does each one belong to?",
+        "id": "Masing-masing termasuk lapisan yang mana?"
+      },
+      "targets": [
+        {"id": "l7", "text": {"en": "7 Application", "id": "7 Application"}},
+        {"id": "l4", "text": {"en": "4 Transport", "id": "4 Transport"}},
+        {"id": "l3", "text": {"en": "3 Network", "id": "3 Network"}},
+        {"id": "l2", "text": {"en": "2 Data Link", "id": "2 Data Link"}},
+        {"id": "l1", "text": {"en": "1 Physical", "id": "1 Physical"}}
+      ],
+      "items": [
+        {"id": "i1", "target": "l7", "text": {"en": "HTTP", "id": "HTTP"}, "explain": {"en": "HTTP is the protocol browsers use to request web pages, so it is layer 7.", "id": "HTTP adalah protokol yang dipakai browser untuk meminta halaman web, jadi lapisan 7."}},
+        {"id": "i2", "target": "l4", "text": {"en": "Port number", "id": "Nomor port"}, "explain": {"en": "Port numbers tell layer 4 which application the data is for.", "id": "Nomor port memberi tahu lapisan 4 data ini untuk aplikasi yang mana."}},
+        {"id": "i3", "target": "l4", "text": {"en": "TCP segment", "id": "Segment TCP"}, "explain": {"en": "A segment is the layer 4 PDU, and TCP is a layer 4 protocol.", "id": "Segment adalah PDU lapisan 4, dan TCP adalah protokol lapisan 4."}},
+        {"id": "i4", "target": "l3", "text": {"en": "IP address", "id": "Alamat IP"}, "explain": {"en": "IP addresses identify hosts across networks, which is layer 3 work.", "id": "Alamat IP mengenali host lintas jaringan, dan itu tugas lapisan 3."}},
+        {"id": "i5", "target": "l3", "text": {"en": "Router", "id": "Router"}, "explain": {"en": "A router chooses the path for a packet by its IP address, so it works at layer 3.", "id": "Router memilih jalur packet berdasarkan alamat IP, jadi bekerja di lapisan 3."}},
+        {"id": "i6", "target": "l2", "text": {"en": "MAC address", "id": "Alamat MAC"}, "explain": {"en": "MAC addresses deliver frames on the local link, which is layer 2.", "id": "Alamat MAC mengantar frame di link lokal, yaitu lapisan 2."}},
+        {"id": "i7", "target": "l2", "text": {"en": "Ethernet frame", "id": "Frame Ethernet"}, "explain": {"en": "A frame is the layer 2 PDU.", "id": "Frame adalah PDU lapisan 2."}},
+        {"id": "i8", "target": "l1", "text": {"en": "Hub", "id": "Hub"}, "explain": {"en": "A hub repeats electrical signals without reading any address, so it is layer 1.", "id": "Hub mengulang sinyal listrik tanpa membaca alamat apa pun, jadi lapisan 1."}},
+        {"id": "i9", "target": "l1", "text": {"en": "Copper cable", "id": "Kabel tembaga"}, "explain": {"en": "Cables carry raw signals, so they belong to layer 1.", "id": "Kabel membawa sinyal mentah, jadi termasuk lapisan 1."}}
+      ],
+      "hints": [
+        {"en": "Segments are layer 4, packets layer 3, frames layer 2, and bits layer 1.", "id": "Segment di lapisan 4, packet di lapisan 3, frame di lapisan 2, dan bit di lapisan 1."},
+        {"en": "Ask what a device reads: a switch reads MAC addresses, a router reads IP addresses, a hub reads nothing.", "id": "Tanyakan apa yang dibaca perangkatnya: switch membaca alamat MAC, router membaca alamat IP, hub tidak membaca apa pun."}
+      ]
+    }
+  },
+  "questions": {
+    "q_L15": [
+      {
+        "id": "q_L15_001",
+        "type": "mcq",
+        "text": {"en": "At which OSI layer does a router make its forwarding decision?", "id": "Di lapisan OSI mana router mengambil keputusan penerusan?"},
+        "options": [
+          {"en": "Layer 3, Network", "id": "Lapisan 3, Network"},
+          {"en": "Layer 1, Physical", "id": "Lapisan 1, Physical"},
+          {"en": "Layer 2, Data Link", "id": "Lapisan 2, Data Link"},
+          {"en": "Layer 4, Transport", "id": "Lapisan 4, Transport"}
+        ],
+        "answer": [0],
+        "explain": {"en": "A router reads the destination IP address, and IP addresses belong to layer 3.", "id": "Router membaca alamat IP tujuan, dan alamat IP ada di lapisan 3."},
+        "optionExplain": {
+          "1": {"en": "Layer 1 only moves signals. Hubs work here.", "id": "Lapisan 1 hanya memindahkan sinyal. Hub bekerja di sini."},
+          "2": {"en": "Layer 2 uses MAC addresses. Switches work here.", "id": "Lapisan 2 memakai alamat MAC. Switch bekerja di sini."},
+          "3": {"en": "Layer 4 uses port numbers to reach an application on the host.", "id": "Lapisan 4 memakai nomor port untuk mencapai aplikasi di host."}
+        },
+        "hint": {"en": "Which layer do IP addresses belong to?", "id": "Alamat IP ada di lapisan mana?"},
+        "domain": "NETF", "objectives": ["NetPlus-1.1", "NetPlus-1.2"], "difficulty": 1, "bloom": "C2", "tags": ["devices", "osi"]
+      },
+      {
+        "id": "q_L15_002",
+        "type": "short",
+        "text": {"en": "What is the PDU at the Data Link layer called?", "id": "Apa nama PDU di lapisan Data Link?"},
+        "answer": ["frame", "frames", "ethernet frame", "frame ethernet"],
+        "display": {"en": "Frame", "id": "Frame"},
+        "explain": {"en": "Layer 2 wraps each packet in a frame, with MAC addresses in the header and an error check in the trailer.", "id": "Lapisan 2 membungkus setiap packet menjadi frame, dengan alamat MAC di header dan pemeriksa kesalahan di trailer."},
+        "hint": {"en": "A switch forwards these.", "id": "Inilah yang diteruskan oleh switch."},
+        "domain": "NETF", "objectives": ["NetPlus-1.1"], "difficulty": 1, "bloom": "C1", "tags": ["pdu"]
+      },
+      {
+        "id": "q_L15_003",
+        "type": "mcq",
+        "text": {"en": "What is the correct order of encapsulation when a PC sends data with TCP?", "id": "Apa urutan encapsulation yang benar saat PC mengirim data dengan TCP?"},
+        "options": [
+          {"en": "Data, segment, packet, frame, bits", "id": "Data, segment, packet, frame, bit"},
+          {"en": "Data, packet, segment, frame, bits", "id": "Data, packet, segment, frame, bit"},
+          {"en": "Bits, frame, packet, segment, data", "id": "Bit, frame, packet, segment, data"},
+          {"en": "Data, segment, frame, packet, bits", "id": "Data, segment, frame, packet, bit"}
+        ],
+        "answer": [0],
+        "explain": {"en": "Data moves down from layer 7 to layer 1: Transport makes segments, Network makes packets, Data Link makes frames, and Physical sends bits.", "id": "Data turun dari lapisan 7 ke lapisan 1: Transport membuat segment, Network membuat packet, Data Link membuat frame, dan Physical mengirim bit."},
+        "optionExplain": {
+          "1": {"en": "Transport (segment) comes before Network (packet) on the way down.", "id": "Saat turun, Transport (segment) lebih dulu daripada Network (packet)."},
+          "2": {"en": "This is decapsulation, which happens at the receiver.", "id": "Ini decapsulation, yang terjadi di penerima."},
+          "3": {"en": "The packet goes inside the frame, so the packet is made first.", "id": "Packet dimasukkan ke dalam frame, jadi packet dibuat lebih dulu."}
+        },
+        "hint": {"en": "The sender works from layer 7 down to layer 1.", "id": "Pengirim bekerja dari lapisan 7 turun ke lapisan 1."},
+        "domain": "NETF", "objectives": ["NetPlus-1.1"], "difficulty": 2, "bloom": "C2", "tags": ["encapsulation", "pdu"]
+      },
+      {
+        "id": "q_L15_004",
+        "type": "mcq",
+        "text": {"en": "Which OSI layers does the TCP/IP Application layer cover?", "id": "Lapisan OSI mana yang dicakup lapisan Application pada TCP/IP?"},
+        "options": [
+          {"en": "5, 6, and 7", "id": "5, 6, dan 7"},
+          {"en": "Only 7", "id": "Hanya 7"},
+          {"en": "4, 5, 6, and 7", "id": "4, 5, 6, dan 7"},
+          {"en": "1 and 2", "id": "1 dan 2"}
+        ],
+        "answer": [0],
+        "explain": {"en": "TCP/IP groups Session, Presentation, and Application into one layer, because applications usually handle all three jobs themselves.", "id": "TCP/IP menggabungkan Session, Presentation, dan Application menjadi satu lapisan, karena aplikasi biasanya mengurus ketiganya sendiri."},
+        "optionExplain": {
+          "1": {"en": "The names match, but the TCP/IP layer is broader and includes 5 and 6.", "id": "Namanya sama, tetapi lapisan TCP/IP lebih luas dan mencakup 5 dan 6."},
+          "2": {"en": "Layer 4 stays separate: TCP/IP has its own Transport layer.", "id": "Lapisan 4 tetap terpisah: TCP/IP punya lapisan Transport sendiri."},
+          "3": {"en": "Layers 1 and 2 match the TCP/IP Link layer.", "id": "Lapisan 1 dan 2 setara dengan lapisan Link pada TCP/IP."}
+        },
+        "hint": {"en": "TCP/IP keeps Transport separate and merges everything above it.", "id": "TCP/IP memisahkan Transport dan menggabungkan semua yang di atasnya."},
+        "domain": "NETF", "objectives": ["NetPlus-1.1"], "difficulty": 1, "bloom": "C2", "tags": ["tcpip", "osi"]
+      },
+      {
+        "id": "q_L15_005",
+        "type": "multi",
+        "text": {"en": "Which protocols work at the Transport layer?", "id": "Protokol mana yang bekerja di lapisan Transport?"},
+        "options": ["TCP", "UDP", "IP", "HTTP"],
+        "answer": [0, 1],
+        "explain": {"en": "TCP and UDP both use port numbers to deliver data to an application. TCP confirms delivery, while UDP sends without confirmation.", "id": "TCP dan UDP sama-sama memakai nomor port untuk mengantar data ke aplikasi. TCP memastikan data sampai, sedangkan UDP mengirim tanpa konfirmasi."},
+        "optionExplain": {
+          "2": {"en": "IP is layer 3: it handles addresses and routing.", "id": "IP ada di lapisan 3: mengurus alamat dan routing."},
+          "3": {"en": "HTTP is layer 7: it is the language of the web.", "id": "HTTP ada di lapisan 7: bahasa yang dipakai web."}
+        },
+        "hint": {"en": "Look for the two that use port numbers in their own header.", "id": "Cari dua protokol yang punya nomor port di header-nya sendiri."},
+        "domain": "NETF", "objectives": ["NetPlus-1.1", "NetPlus-1.4"], "difficulty": 1, "bloom": "C1", "tags": ["protocols"]
+      },
+      {
+        "id": "q_L15_006",
+        "type": "tf",
+        "text": {"en": "A standard layer 2 switch forwards frames by looking at the destination IP address.", "id": "Switch lapisan 2 biasa meneruskan frame dengan melihat alamat IP tujuan."},
+        "answer": false,
+        "explain": {"en": "A layer 2 switch looks up the destination MAC address in its MAC address table. Reading IP addresses is the job of a router or a layer 3 switch.", "id": "Switch lapisan 2 mencari alamat MAC tujuan di tabel alamat MAC miliknya. Membaca alamat IP adalah tugas router atau switch lapisan 3."},
+        "hint": {"en": "Which address belongs to layer 2?", "id": "Alamat apa yang ada di lapisan 2?"},
+        "domain": "NETF", "objectives": ["NetPlus-1.1", "NetPlus-1.2"], "difficulty": 1, "bloom": "C2", "tags": ["devices"]
+      },
+      {
+        "id": "q_L15_007",
+        "type": "mcq",
+        "text": {"en": "Which OSI layer is responsible for data formats, encryption, and compression?", "id": "Lapisan OSI mana yang bertanggung jawab atas format data, enkripsi, dan kompresi?"},
+        "options": ["Presentation", "Session", "Transport", "Data Link"],
+        "answer": [0],
+        "explain": {"en": "Presentation (layer 6) translates data so that both sides can read it.", "id": "Presentation (lapisan 6) menerjemahkan data supaya kedua sisi bisa membacanya."},
+        "optionExplain": {
+          "1": {"en": "Session (layer 5) opens, manages, and closes conversations.", "id": "Session (lapisan 5) membuka, mengatur, dan menutup percakapan."},
+          "2": {"en": "Transport (layer 4) moves data end to end with TCP or UDP.", "id": "Transport (lapisan 4) memindahkan data dari ujung ke ujung dengan TCP atau UDP."},
+          "3": {"en": "Data Link (layer 2) delivers frames on the local link.", "id": "Data Link (lapisan 2) mengantar frame di link lokal."}
+        },
+        "hint": {"en": "It decides how data is “presented” to the application.", "id": "Lapisan ini menentukan bagaimana data “disajikan” ke aplikasi."},
+        "domain": "NETF", "objectives": ["NetPlus-1.1"], "difficulty": 1, "bloom": "C1", "tags": ["osi"]
+      },
+      {
+        "id": "q_L15_008",
+        "type": "mcq",
+        "text": {"en": "A PC has no network and its link light is off. Which layer do you check first?", "id": "Sebuah PC tidak terhubung ke jaringan dan lampu link-nya mati. Lapisan mana yang kamu periksa dulu?"},
+        "options": ["Physical", "Network", "Transport", "Application"],
+        "answer": [0],
+        "explain": {"en": "With no link light, no signal is arriving. Check the cable, the connector, and the port before any IP settings.", "id": "Lampu link mati berarti tidak ada sinyal yang masuk. Periksa kabel, konektor, dan port sebelum pengaturan IP."},
+        "optionExplain": {
+          "1": {"en": "IP settings can’t help while there is no signal.", "id": "Pengaturan IP tidak ada gunanya selama tidak ada sinyal."},
+          "2": {"en": "TCP and UDP need a working link underneath.", "id": "TCP dan UDP butuh link yang berfungsi di bawahnya."},
+          "3": {"en": "The app is the last to be affected here, not the cause.", "id": "Aplikasi hanya terkena akibatnya, bukan penyebabnya."}
+        },
+        "hint": {"en": "The link light shows whether a signal arrives.", "id": "Lampu link menunjukkan apakah ada sinyal yang masuk."},
+        "domain": "NETF", "objectives": ["NetPlus-1.1"], "difficulty": 2, "bloom": "C3", "tags": ["troubleshooting", "osi"]
+      },
+      {
+        "id": "q_L15_009",
+        "type": "mcq",
+        "text": {"en": "A server runs a web service and an email service. How does the Transport layer know which one the data is for?", "id": "Sebuah server menjalankan layanan web dan email. Bagaimana lapisan Transport tahu data itu untuk layanan yang mana?"},
+        "options": [
+          {"en": "By the destination port number", "id": "Dari nomor port tujuan"},
+          {"en": "By the destination MAC address", "id": "Dari alamat MAC tujuan"},
+          {"en": "By the destination IP address", "id": "Dari alamat IP tujuan"},
+          {"en": "By the cable it arrived on", "id": "Dari kabel tempat data masuk"}
+        ],
+        "answer": [0],
+        "explain": {"en": "Each service listens on its own port, for example 443 for HTTPS and 25 for SMTP.", "id": "Setiap layanan mendengarkan di port sendiri, misalnya 443 untuk HTTPS dan 25 untuk SMTP."},
+        "optionExplain": {
+          "1": {"en": "The MAC address finds the network card, not the service.", "id": "Alamat MAC menemukan kartu jaringannya, bukan layanannya."},
+          "2": {"en": "The IP address finds the server, and here both services share it.", "id": "Alamat IP menemukan servernya, dan di sini kedua layanan memakainya bersama."},
+          "3": {"en": "Both services can use the same cable.", "id": "Kedua layanan bisa memakai kabel yang sama."}
+        },
+        "hint": {"en": "Think of the IP address as the building. What is the door?", "id": "Anggap alamat IP itu gedungnya. Lalu apa pintunya?"},
+        "domain": "NETF", "objectives": ["NetPlus-1.1", "NetPlus-1.4"], "difficulty": 2, "bloom": "C2", "tags": ["ports"]
+      },
+      {
+        "id": "q_L15_010",
+        "type": "mcq",
+        "text": {"en": "Which device works only at layer 1 and repeats every signal out of all its other ports?", "id": "Perangkat mana yang hanya bekerja di lapisan 1 dan mengulang setiap sinyal ke semua port lainnya?"},
+        "options": [
+          {"en": "Hub", "id": "Hub"},
+          {"en": "Layer 2 switch", "id": "Switch lapisan 2"},
+          {"en": "Router", "id": "Router"},
+          {"en": "Bridge", "id": "Bridge"}
+        ],
+        "answer": [0],
+        "explain": {"en": "A hub reads no addresses, so every connected device receives every signal. That is why switches replaced hubs.", "id": "Hub tidak membaca alamat, jadi semua perangkat yang terhubung menerima semua sinyal. Itulah sebabnya hub digantikan oleh switch."},
+        "optionExplain": {
+          "1": {"en": "A switch learns MAC addresses and sends a frame only where it needs to go, once it knows the address.", "id": "Switch mempelajari alamat MAC dan mengirim frame hanya ke tujuannya, setelah alamatnya dikenal."},
+          "2": {"en": "A router works at layer 3 and connects different networks.", "id": "Router bekerja di lapisan 3 dan menghubungkan jaringan yang berbeda."},
+          "3": {"en": "A bridge works at layer 2 and filters by MAC address.", "id": "Bridge bekerja di lapisan 2 dan menyaring berdasarkan alamat MAC."}
+        },
+        "hint": {"en": "It reads no addresses at all.", "id": "Perangkat ini sama sekali tidak membaca alamat."},
+        "domain": "NETF", "objectives": ["NetPlus-1.1", "NetPlus-1.2"], "difficulty": 1, "bloom": "C1", "tags": ["devices"]
+      }
+    ]
+  }
+}

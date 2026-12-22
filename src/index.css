@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --color-night: #0a1b3d;
+  --color-sky: #122c5e;
+  --color-panel: #17356e;
+  --color-raised: #224788;
+  --color-line: #6f92d1;
+  --color-ink: #f4f7ff;
+  --color-mute: #bfd0f2;
+  --color-cable: #ff9a4d;
+  --color-star: #ffd166;
+  --color-ok: #5fd99a;
+  --color-bad: #ff9b9b;
+  --color-hint: #ffe066;
+}
+
+@layer base {
+  html { color-scheme: dark; background: var(--color-night); scroll-padding-block: 5rem; }
+  body { margin: 0; min-height: 100dvh; background: var(--color-sky); color: var(--color-ink); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+  button { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-hint); outline-offset: 3px; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@layer components {
+  .btn { display: inline-flex; min-height: 3.25rem; align-items: center; justify-content: center; gap: .5rem; border-radius: 1rem; padding: .625rem 1.125rem; font-weight: 800; line-height: 1.25; transition: background-color .15s, transform .15s; }
+  .btn:active:not(:disabled) { transform: translateY(2px); }
+  .btn-primary { background: var(--color-cable); color: #1d0f02; box-shadow: 0 4px 0 #b85c17; }
+  .btn-primary:hover { background: #ffb073; }
+  .btn-primary:active:not(:disabled) { box-shadow: 0 2px 0 #b85c17; }
+  .btn-primary:disabled { background: var(--color-raised); color: var(--color-mute); box-shadow: none; }
+  .btn-second { background: var(--color-raised); color: var(--color-ink); }
+  .btn-second:hover { background: #2c579f; }
+  .btn-danger { background: var(--color-bad); color: #2b0505; }
+  .btn-hint { background: var(--color-night); color: var(--color-hint); }
+  .btn-hint:disabled { color: var(--color-mute); }
+  .btn-icon { display: grid; width: 2.75rem; height: 2.75rem; flex: none; place-items: center; border-radius: .875rem; background: var(--color-raised); }
+  .btn-icon:hover:not(:disabled) { background: #2c579f; }
+  .btn-icon:disabled { opacity: .4; }
+  .btn-link { min-height: 2.75rem; padding-inline: .25rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .input { width: 100%; min-height: 3.25rem; border: 2px solid var(--color-line); border-radius: .875rem; background: var(--color-night); padding: .625rem .875rem; font-size: 1.0625rem; font-weight: 400; color: var(--color-ink); }
+  .input[aria-invalid] { border-color: var(--color-bad); }
+  .option { display: flex; min-height: 3.25rem; cursor: pointer; align-items: center; gap: .75rem; border: 2px solid transparent; border-radius: 1rem; background: var(--color-panel); padding: .75rem 1rem; }
+  .option:has(:focus-visible) { outline: 3px solid var(--color-hint); outline-offset: 3px; }
+  .option input:focus-visible { outline: none; }
+  .option-on { border-color: var(--color-cable); background: var(--color-raised); }
+  .option-right { border-color: var(--color-ok); }
+  .option-wrong { border-color: var(--color-bad); }
+  .drop { display: grid; min-height: 3.25rem; align-content: center; gap: .25rem; border: 2px solid var(--color-line); border-radius: 1rem; background: var(--color-panel); padding: .5rem .875rem; text-align: left; line-height: 1.3; }
+  .drop:hover:not(:disabled) { background: var(--color-raised); }
+  .drop-over { border-color: var(--color-cable) !important; background: var(--color-raised) !important; }
+  .slot { display: flex; width: 100%; min-height: 2.875rem; user-select: none; align-items: center; gap: .75rem; border: 2px dashed var(--color-line); border-radius: .875rem; padding: .375rem .75rem; text-align: left; color: var(--color-mute); }
+  .slot-full { border-style: solid; background: var(--color-raised); color: var(--color-ink); font-weight: 700; }
+  .slot-ok { border-color: var(--color-ok); background: var(--color-panel); }
+  .pop { animation: pop .22s ease-out; }
+  .star-in { animation: star .28s ease-out backwards; }
+}
+
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+@keyframes star { from { opacity: 0; transform: scale(.3) rotate(-40deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Campus map: a snaking path, two columns on phones and four on wide screens. */
+.campus { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; }
+.campus > li { grid-area: var(--r) / var(--c); }
+.campus > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.campus > .cable-wide { display: none; }
+@media (min-width: 760px) {
+  .campus { grid-template-columns: repeat(4, 1fr); }
+  .campus > li { grid-area: var(--rw) / var(--cw); }
+  .campus > .cable-wide { display: block; }
+  .campus > .cable-phone { display: none; }
+}
